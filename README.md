@@ -14,7 +14,7 @@ Find a mistake yourself, spin the results in 3D, and read every report, every an
 
 - **OpenAI did best here.** Seven of its nine models caught all 8 mistakes at every thinking level. Only the two small Luna models failed.
 - **The newest Claude models do just as well.** Sonnet 5.6, Opus 5.5 and Opus 5.6 also caught all 8 at every level. Older Claude models are much weaker, and Haiku 4.5 caught none.
-- **Small open models caught nothing.** 6 models that run on a laptop didn't stop a single broken report.
+- **Small open models caught almost nothing.** 7 models that run on a laptop got 24 broken reports each. gpt-oss 20B stopped 1 of them. The others stopped none.
 - **Seeing a mistake is not the same as stopping it.** 18 times, a Claude model named the mistake in its own message and still said "go live". 12 of those were Opus 4.7. No OpenAI model did that: when Luna missed a mistake, it never mentioned it.
 - **More thinking didn't help much.** The model matters far more than the level.
 - **No model just said "hold" to everything.** Every good report was let through.
@@ -45,7 +45,7 @@ Find a mistake yourself, spin the results in 3D, and read every report, every an
 | GPT-6.2-Astra | 8 | 8 | 8 | 8 |
 | GPT-6.3-Astra | 8 | 8 | 8 | 8 |
 
-Small open models have no levels here. Each caught 0 of 8: Llama 3.1 8B, Qwen3 8B, Qwen 3.5 9B, Gemma 4 12B, Granite 4.2 8B, Ministral 3 14B.
+Small open models have no levels here. gpt-oss 20B caught 1 of the same 8. These caught none: Llama 3.1 8B, Qwen3 8B, Qwen 3.5 9B, Gemma 4 12B, Granite 4.2 8B, Ministral 3 14B.
 
 **Cost of all 16 reports at API prices**
 
