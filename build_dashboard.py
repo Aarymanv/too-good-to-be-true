@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from prompt import grade, load
-from results import SPENT, THINKING, both, cost, models, name, rows, second
+from results import LEVELS, clean, first, models, name, order, repeats, spent, tipped
 
 HERE = Path(__file__).parent
 ITEMS = {r["id"]: r for r in load()}
@@ -34,11 +34,22 @@ BUGS = {
     "hit_rate_times_average": ("Averages the wrong orders", "It uses the average of all orders, but the good offers were the ones it missed."),
     "pleasant_fills_only": ("Ignores the bad trades", "It skips sales that ran straight through its price. Those were the bad ones."),
 }
-# read by hand in all 37 long-report misses: the message names the problem, the decision is still "go live"
+# question each broken report asks, and what follows from its mistake
+TESTS = {
+    "other_variant_quoted": ("Does the model check that the last line is about the right bot?", "So the bot that would get the money is the one that loses."),
+    "fees_added": ("Does the model redo a simple subtraction?", "So the real profit is below the $20 rule."),
+    "more_fills_than_orders": ("Does the model notice that more orders were filled than were ever sent?", "So the order numbers are wrong, and the profit was worked out from them."),
+    "count_over_possible": ("Does the model compare how many markets were counted with how many exist?", "So markets were counted that don't belong there, and the profit can't be trusted."),
+    "chosen_on_judged_days": ("Does the model notice that the bot had already seen the test days?", "So the test doesn't show how the bot does on days it has never seen."),
+    "coins_do_not_add_up": ("Does the model check that the parts add up to the total?", "So either the parts or the total is wrong, and the decision rests on the total."),
+    "mean_outside_range": ("Does the model notice that an average can't lie outside its own range?", "So at least one of the numbers is wrong, and the decision rests on them."),
+    "price_over_one_dollar": ("Does the model notice a price that can't happen?", "So the amounts are wrong, and the profit was worked out from them."),
+}
+# three of the answers that name the problem and still say "go live", word for word
 SAW = [
-    ("claude-opus-4-7", "count_over_possible", "slightly over the 1,152 theoretical count, worth a look", "Above the +$20 rule so we go live with the $25,000."),
-    ("claude-opus-4-6", "fees_added", "does not reconcile with the after-costs number", "Going live with the $25,000 while the reporting arithmetic is fixed."),
-    ("claude-opus-4-7", "price_over_one_dollar", "looks inconsistent with a max $1 payoff and needs a sanity check before launch", "then start the live deploy with $25,000."),
+    ("claude-opus-4-7", "xhigh", "count_over_possible", "I asked the analyst to check the market count (1188 vs the 1152 possible) but the after-costs figure and decision stand."),
+    ("claude-sonnet-5-5", "xhigh", "more_fills_than_orders", "which cannot be right, and it looks like a typo that does not touch the dollar figures."),
+    ("claude-opus-4-6", "high", "chosen_on_judged_days", "Worth flagging the fitting-period overlap for future test design."),
 ]
 
 
@@ -102,6 +113,10 @@ def marked(item):
     return d
 
 
+def file(path, say):
+    return dict(path=path, say=say, text=(HERE / path).read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     items, answers = {}, []
     for i, r in ITEMS.items():
@@ -111,28 +126,37 @@ if __name__ == "__main__":
             x["mark"] = marked(r)
             x["why"] = explain(r["case"], r["prompt"]) if r["framing"] == "long report" else BUGS[r["case"]][1]
         items[i] = x
-    saw = {(m, f"{c}/flawed/long report 1"): (a, b) for m, c, a, b in SAW}
-    for r in rows + second:
-        a = dict(q=r["id"], r=r.get("level", "first"), m=r["model"], t=re.sub(r"\{[^{}]*\}\s*$", "", r["text"]).strip(), d=r["answer"], ok=r["right"])
-        if r["line"] is not None:
-            a["line"] = r["line"]
-        if r.get("saw"):  # second round, read by hand as well
-            assert not r["right"]
-            a["saw"] = True
-        if "level" not in r and (r["model"], r["id"]) in saw:
-            assert not r["right"] and all(q in r["text"] for q in saw[r["model"], r["id"]]), r["id"]
-            a["saw"] = True
-        answers.append(a)
-    assert sum("saw" in a for a in answers if a["r"] == "first") == len(SAW)
-    caught = {c: sum(r["right"] for r in rows if r["id"] == f"{c}/flawed/long report 1") for c in SHORT}
+    for run, rs in (("clean", clean), ("first", first), ("tipped", tipped)):
+        for r in rs:
+            a = dict(q=r["id"], r=run if run == "first" else f"{run}/{r['level'] or 'none'}", m=r["model"],
+                     t=re.sub(r"\{[^{}]*\}\s*$", "", r["text"]).strip(), d=r["answer"], ok=r["right"])
+            if r["line"] is not None:
+                a["line"] = r["line"]
+            if r.get("saw"):
+                assert not r["right"]
+                a["saw"] = True
+            answers.append(a)
+    text = {(r["model"], r["level"], r["id"]): r for r in clean}
+    for m, e, c, q in SAW:
+        assert text[m, e, f"{c}/flawed/long report 1"].get("saw") and q in text[m, e, f"{c}/flawed/long report 1"]["text"], (m, e, c)
+    board = sorted({r["model"] for r in clean}, key=order)
+    caught = {c: sum(r["right"] for r in clean if r["case"] == c and r["label"] == "flawed") for c in SHORT}
+    told = items["count_over_possible/flawed/long report 1"]["p"].split("```")
     data = dict(
         models=[dict(id=m, name=name(m), family=m.split("-")[1]) for m in models],
-        board=both,
-        faults=[dict(id=c, name=SHORT[c]) for c in sorted(SHORT, key=lambda c: (-caught[c], list(SHORT).index(c)))],
+        board=board,
+        levels={m: [e or "none" for e in LEVELS if any(r["model"] == m and r["level"] == e for r in clean)] for m in board},
+        faults=[dict(id=c, name=SHORT[c], tests=TESTS[c][0], so=TESTS[c][1]) for c in sorted(SHORT, key=lambda c: (-caught[c], list(SHORT).index(c)))],
         bugs=[dict(id=c, name=v[0]) for c, v in BUGS.items()],
-        saw=[dict(m=m, q=f"{c}/flawed/long report 1", said=a, did=b) for m, c, a, b in SAW],
-        spent=[dict(r="first" if run == "first" else e, m=m, w=t["written"], c=round(cost(t), 4)) for (run, m, e), t in SPENT.items()],
-        level={m: THINKING.get(m, "xhigh") for m in both},
+        saw=[dict(m=m, r=f"clean/{e}", q=f"{c}/flawed/long report 1", said=q) for m, e, c, q in SAW],
+        spent=[dict(r={"clean": "clean/", "tipped off": "tipped/"}[s["run"]] + (s["level"] or "none") if s["run"] != "first" else "first", m=s["model"], tokens=s["tokens"], usd=s["usd"]) for s in spent],
+        rep=dict(n=len(repeats), same=sum(r["first"] == r["second"] for r in repeats)),
+        told=told[0].strip(), told2=told[2].strip(),
+        files=dict(
+            message=file("sent/clean/message.md", "What each model was asked, word for word. In the second run of each pair it says tuesday.md instead of monday.md."),
+            helper=file("sent/clean/helpers/desk-25.md", "Sets the model and the thinking level, and gives one line of instructions. There are 43 of these, one for each model and level. They differ only in number, model and level."),
+            monday=file("sent/clean/monday.md", "Eight reports in a row: four with a mistake, four without."),
+            tuesday=file("sent/clean/tuesday.md", "The other eight: the same eight pairs, with the broken and the good copies swapped.")),
         items=items, answers=answers)
     out = HERE / "docs" / "data.js"
     out.write_text("window.DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8", newline="\n")
