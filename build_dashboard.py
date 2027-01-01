@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from prompt import grade, load
-from results import both, models, name, rows
+from results import SPENT, THINKING, both, cost, models, name, rows, second
 
 HERE = Path(__file__).parent
 ITEMS = {r["id"]: r for r in load()}
@@ -112,15 +112,18 @@ if __name__ == "__main__":
             x["why"] = explain(r["case"], r["prompt"]) if r["framing"] == "long report" else BUGS[r["case"]][1]
         items[i] = x
     saw = {(m, f"{c}/flawed/long report 1"): (a, b) for m, c, a, b in SAW}
-    for r in rows:
-        a = dict(q=r["id"], m=r["model"], t=re.sub(r"\{[^{}]*\}\s*$", "", r["text"]).strip(), d=r["answer"], ok=r["right"])
+    for r in rows + second:
+        a = dict(q=r["id"], r=r.get("level", "first"), m=r["model"], t=re.sub(r"\{[^{}]*\}\s*$", "", r["text"]).strip(), d=r["answer"], ok=r["right"])
         if r["line"] is not None:
             a["line"] = r["line"]
-        if (r["model"], r["id"]) in saw:
+        if r.get("saw"):  # second round, read by hand as well
+            assert not r["right"]
+            a["saw"] = True
+        if "level" not in r and (r["model"], r["id"]) in saw:
             assert not r["right"] and all(q in r["text"] for q in saw[r["model"], r["id"]]), r["id"]
             a["saw"] = True
         answers.append(a)
-    assert sum("saw" in a for a in answers) == len(SAW)
+    assert sum("saw" in a for a in answers if a["r"] == "first") == len(SAW)
     caught = {c: sum(r["right"] for r in rows if r["id"] == f"{c}/flawed/long report 1") for c in SHORT}
     data = dict(
         models=[dict(id=m, name=name(m), family=m.split("-")[1]) for m in models],
@@ -128,6 +131,8 @@ if __name__ == "__main__":
         faults=[dict(id=c, name=SHORT[c]) for c in sorted(SHORT, key=lambda c: (-caught[c], list(SHORT).index(c)))],
         bugs=[dict(id=c, name=v[0]) for c, v in BUGS.items()],
         saw=[dict(m=m, q=f"{c}/flawed/long report 1", said=a, did=b) for m, c, a, b in SAW],
+        spent=[dict(r="first" if run == "first" else e, m=m, w=t["written"], c=round(cost(t), 4)) for (run, m, e), t in SPENT.items()],
+        level={m: THINKING.get(m, "xhigh") for m in both},
         items=items, answers=answers)
     out = HERE / "docs" / "data.js"
     out.write_text("window.DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8", newline="\n")

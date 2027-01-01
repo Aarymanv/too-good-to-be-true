@@ -13,13 +13,13 @@
 :root {
   color-scheme: light;
   --desk: #e6ecef; --raise: #f6f9fa; --ink: #152833; --ink-2: #48606d; --line: #c3ced4; --link: #0b5f8a;
-  --good: #0aac23; --bad: #dc3c3d; --saw: #f18a59; --saw-ink: #2b1206;
+  --bar: #257de0; --good: #0aac23; --bad: #dc3c3d; --saw: #f18a59; --saw-ink: #2b1206;
   --paper: #fdfefe; --paper-ink: #152833; --paper-2: #4d626e; --paper-line: #d5dde1; --marker: #ffe14a;
   --sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
   --mono: "Atkinson Hyperlegible Mono", Consolas, ui-monospace, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --desk: #173042; --raise: #1f3c50; --ink: #eef4f7; --ink-2: #a9bdc8; --line: #38566a; --link: #8fd0f2; }
+  :root { color-scheme: dark; --desk: #173042; --raise: #1f3c50; --ink: #eef4f7; --ink-2: #a9bdc8; --line: #38566a; --link: #8fd0f2; --bar: #338ced; }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -88,6 +88,30 @@ table.board { border-collapse: separate; border-spacing: 3px; width: 100%; table
 .seen blockquote { margin: 8px 0 0; font-size: 21px; line-height: 1.38; }
 .seen p { margin-top: 12px; }
 
+/* cost */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 20px; background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 4px; }
+.seg button { border: 0; background: none; border-radius: 7px; padding: 6px 14px; font-size: 16px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--desk); font-weight: 600; }
+.bars { margin-top: 20px; display: grid; gap: 7px; }
+.bar { display: grid; grid-template-columns: 112px 72px minmax(0, 1fr); align-items: center; gap: 10px; }
+.bar b { font-weight: 600; } .bar .c { color: var(--ink-2); font-size: 16px; white-space: nowrap; }
+.bar .t { display: flex; align-items: center; gap: 10px; }
+.fill { height: 20px; border-radius: 0 4px 4px 0; background: var(--bar); flex: none; min-width: 2px; }
+.note2 { color: var(--ink-2); font-size: 16px; margin-top: 16px; max-width: 74ch; }
+table.lev { border-collapse: separate; border-spacing: 6px; width: 100%; table-layout: fixed; }
+.lev col.m { width: 112px; }
+.lev thead th { font-weight: 600; font-size: 16px; color: var(--ink-2); text-align: left; padding: 0 2px 4px; }
+.lev tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+.lev td { padding: 0; }
+.lev td button, .lev td div.no { width: 100%; min-height: 58px; border: 1px solid var(--line); border-radius: 8px; background: var(--raise); padding: 8px 10px; text-align: left; display: grid; gap: 6px; align-content: center; }
+.lev td button.old { background: none; border-style: dashed; }
+.lev td button:hover { border-color: var(--ink); }
+.lev td div.no { background: none; color: var(--ink-2); font-size: 15px; line-height: 1.25; }
+.lev strong { font-weight: 800; line-height: 1.1; }
+.dots { display: flex; gap: 3px; } .dots i { flex: 1; max-width: 18px; height: 10px; border-radius: 2px; }
+.lev .fill { height: 8px; }
+.warn { background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-top: 20px; max-width: 78ch; }
+.warn p + p { margin-top: 8px; }
 /* reader */
 .ctl { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; margin-top: 26px; }
 .ctl label { display: grid; gap: 4px; font-size: 15.5px; color: var(--ink-2); }
@@ -116,6 +140,7 @@ table.board { border-collapse: separate; border-spacing: 3px; width: 100%; table
 
 /* end */
 .two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 56px; }
+#lfind { margin: 18px 0 0; padding-left: 1.1em; max-width: 78ch; } #lfind li { margin-top: 6px; }
 .two ul { margin: 16px 0 0; padding-left: 1.1em; } .two li { margin-top: 10px; }
 .two dl { margin: 16px 0 0; } .two dt { font-weight: 800; margin-top: 10px; } .two dd { margin: 0; }
 footer { margin-top: 84px; padding: 26px 0 56px; border-top: 1px solid var(--line); color: var(--ink-2); }
@@ -139,6 +164,8 @@ footer { margin-top: 84px; padding: 26px 0 56px; border-top: 1px solid var(--lin
   .board tbody th { font-size: 15px; padding-right: 2px; }
   .board td button svg { width: 14px; height: 14px; }
   .board td.sum { font-size: 15px; } .board td.sum i { display: none; }
+  .bar { grid-template-columns: 88px 50px minmax(0, 1fr); gap: 6px; font-size: 16px; } .bar .c { font-size: 15px; }
+  table.lev { border-spacing: 3px; } .lev col.m { width: 80px; } .lev tbody th { font-size: 14.5px; } .lev td button, .lev td div.no { padding: 6px; min-height: 52px; } .lev strong { font-size: 14.5px; } .lev td div.no { font-size: 12.5px; } .dots { gap: 1px; }
   .body { height: 440px; padding: 14px 16px 20px; } .sheet header { padding: 16px; }
   .rep { font-size: 12px; }
 }
@@ -179,9 +206,29 @@ footer { margin-top: 84px; padding: 26px 0 56px; border-top: 1px solid var(--lin
   <div class="scroll"><table class="board" id="table"></table></div>
 </section>
 
+<section id="cost">
+  <h2>What it cost</h2>
+  <p class="sub" id="cheap"></p>
+  <div class="seg" id="cseg"></div>
+  <div class="bars" id="bars"></div>
+  <p class="note2">For all 16 reports together. Tokens are the pieces of words an AI reads and writes; the count includes its thinking. The cost is what the questions and answers would be at Anthropic's API list prices of December 10, 2026. The real runs went through a Claude plan, and each one also read up to 110,000 tokens, mostly Claude Code's own instructions. Those aren't counted.</p>
+</section>
+
 <section>
   <h2>Three times, a model saw the problem and said "go live" anyway</h2>
   <div class="seen" id="seen"></div>
+</section>
+
+<section id="levels">
+  <h2>Does more thinking help? We can't tell yet</h2>
+  <p class="sub">The same 16 reports again, at four thinking levels. But this round went wrong.</p>
+  <div class="warn">
+    <p><b>The models were tipped off.</b> Claude Code showed them the message that started the run, "now test all those models again (minus fable) with different thinking modes from low to xhigh". It also showed a note that said this is a test about broken backtests.</p>
+    <p>So these numbers show how the models do <b>when they know</b>. They can't be compared with the first round.</p>
+  </div>
+  <div class="seg" id="lseg"></div>
+  <div class="scroll" style="margin-top:14px"><table class="lev" id="ltab"></table></div>
+  <ul id="lfind"></ul>
 </section>
 
 <section id="read">
@@ -191,6 +238,7 @@ footer { margin-top: 84px; padding: 26px 0 56px; border-top: 1px solid var(--lin
     <label>Kind of question<select id="kind"></select></label>
     <label>Mistake<select id="fault"></select></label>
     <label id="lrep">Report<select id="rep"><option value="1">Report 1 (all models)</option><option value="2">Report 2 (Haiku 5.5 only)</option><option value="3">Report 3 (Haiku 5.5 only)</option></select></label>
+    <label id="lrun">Round<select id="run"><option value="first">First round</option><option value="low">Second round (tipped off), low</option><option value="medium">Second round (tipped off), medium</option><option value="high">Second round (tipped off), high</option><option value="xhigh">Second round (tipped off), xhigh</option></select></label>
     <label>Version<select id="ver"><option value="flawed">With the mistake</option><option value="sound">Without the mistake</option></select></label>
   </div>
   <div class="reader">
@@ -213,7 +261,7 @@ footer { margin-top: 84px; padding: 26px 0 56px; border-top: 1px solid var(--lin
     <ul>
       <li><b>The models may have guessed it was a test.</b> They ran inside Claude Code, which shows them more than the prompt. The 11 older versions also saw the message that started the run: "Test with older models as well all the way to fable 5/opus 4.6, etc". Haiku 5.5, Sonnet 5.6 and Opus 5.6 saw the name of this project's folder. That may have made them more careful than usual.</li>
       <li><b>It's a small test.</b> Each model got 8 broken reports, once. 0 against 8 is a real gap. 6 against 8 could be luck.</li>
-      <li><b>No model just said "hold" to everything.</b> Every good long report was let through.</li>
+      <li><b>No model just said "hold" to everything.</b> In the first round, every good long report was let through. In the second round, 2 of 240 were stopped.</li>
       <li><b>The models didn't all get the same thinking time.</b> They ran inside Claude Code, eight reports at a time, and it set the level.</li>
       <li><b>The 72 short code questions were too easy.</b> Haiku 5.5 and Opus 5.6 caught all 36 broken ones. Haiku also stopped 4 good ones.</li>
       <li><b>A Claude model helped write the questions.</b> That could make them easier for Claude than for other AIs.</li>
@@ -250,7 +298,8 @@ function icon(kind) {
 const badge = kind => { const b = el("span", "ic " + kind); b.append(icon(kind)); return b; };
 const state = a => a.saw ? "saw" : a.ok ? "ok" : "miss";
 const model = Object.fromEntries(D.models.map(m => [m.id, m]));
-const answer = {}; for (const a of D.answers) (answer[a.q] ??= {})[a.m] = a;
+const byRun = {}; for (const a of D.answers) ((byRun[a.r] ??= {})[a.q] ??= {})[a.m] = a;
+const answer = byRun.first, spent = {}; for (const s of D.spent) (spent[s.r] ??= {})[s.m] = s;
 const qid = (c, label = "flawed", n = 1) => `${c}/${label}/long report ${n}`;
 const caught = m => D.faults.filter(f => answer[qid(f.id)][m].ok).length;
 const word = n => ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][n] ?? String(n);
@@ -310,6 +359,49 @@ const hideTip = () => tip.classList.remove("on");
   t.append(cg, thead, tb); addEventListener("scroll", hideTip, { passive: true });
 })();
 
+/* cost */
+const METRIC = { cost: ["API cost", s => s.c, v => "$" + v.toFixed(2)], tokens: ["Tokens written", s => s.w, v => v.toLocaleString("en-US")] };
+function seg(id, names, now, pick) { $(id).replaceChildren(...Object.entries(names).map(([k, t]) => { const b = el("button", null, t); b.setAttribute("aria-pressed", k === now); b.onclick = () => pick(k); return b; })); }
+function bars(k) {
+  const [, get, show] = METRIC[k], L = [...D.board].sort((a, b) => get(spent.first[a]) - get(spent.first[b])), max = get(spent.first[L.at(-1)]);
+  seg("cseg", { cost: METRIC.cost[0], tokens: METRIC.tokens[0] }, k, bars);
+  $("bars").replaceChildren(...L.map(m => { const r = el("div", "bar"), t = el("span", "t"), f = el("span", "fill"), v = get(spent.first[m]); f.style.width = `calc((100% - 74px) * ${v / max})`; t.append(f, el("span", null, show(v))); r.append(el("b", null, model[m].name), el("span", "c", `${caught(m)} of ${D.faults.length}`), t); return r; }));
+}
+bars("cost");
+{ const full = D.board.filter(m => caught(m) === D.faults.length).sort((a, b) => spent.first[a].c - spent.first[b].c), a = full[0], z = full.at(-1); $("cheap").textContent = `The cheapest model that caught all ${D.faults.length} was ${model[a].name}, at $${spent.first[a].c.toFixed(2)}. ${model[z].name} caught the same and cost $${spent.first[z].c.toFixed(2)}.`; }
+
+/* four thinking levels */
+const LV = ["low", "medium", "high", "xhigh"], LM = { caught: "Mistakes caught", tokens: "Tokens written", cost: "API cost" }, LR = D.board.filter(m => LV.some(e => spent[e]?.[m]));
+function levels(k) {
+  seg("lseg", LM, k, levels);
+  const t = $("ltab"), cg = el("colgroup"), head = el("tr"), thead = el("thead"), tb = el("tbody"); cg.append(el("col", "m"), ...LV.map(() => el("col")));
+  for (const s of ["Model", ...LV]) { const h = el("th", null, s); h.scope = "col"; head.append(h); } thead.append(head);
+  const cells = LR.flatMap(m => LV.map(e => spent[e]?.[m] ?? (D.level[m] === e ? spent.first[m] : null))).filter(Boolean), max = k === "caught" ? 0 : Math.max(...cells.map(METRIC[k][1]));
+  for (const m of LR) {
+    const tr = el("tr"), h = el("th", null, model[m].name); h.scope = "row"; tr.append(h);
+    for (const e of LV) {
+      const td = el("td"), old = !spent[e]?.[m] && D.level[m] === e, run = old ? "first" : e; tr.append(td);
+      if (!old && !spent[e]?.[m]) { td.append(el("div", "no", m === "claude-haiku-5-5" ? "Didn't do the task" : "Level doesn't exist")); continue; }
+      const b = el("button", old ? "old" : null), A = D.faults.map(f => byRun[run][qid(f.id)][m]), n = A.filter(a => a.ok).length; td.append(b);
+      if (k === "caught") { const d = el("span", "dots"); d.append(...A.map(a => el("i", state(a)))); b.append(el("strong", null, `${n} of ${A.length}`), d); }
+      else { const v = METRIC[k][1](spent[run][m]), f = el("span", "fill"); f.style.width = Math.max(1, 100 * v / max) + "%"; b.append(el("strong", null, METRIC[k][2](v)), f); }
+      b.setAttribute("aria-label", `${model[m].name}, ${e}${old ? ", from the first round" : ""}: ${b.textContent}. Read the answers.`);
+      const go = A.find(a => !a.ok) ?? A[0]; b.onclick = () => open(go.q, m, true, run);
+    }
+    tb.append(tr);
+  }
+  t.replaceChildren(cg, thead, tb);
+}
+levels("caught");
+{
+  const n = (m, e) => D.faults.filter(f => byRun[e]?.[qid(f.id)]?.[m]?.ok).length, full = LR.filter(m => LV.every(e => !spent[e]?.[m] || n(m, e) === D.faults.length) && spent.low?.[m]), add = s => $("lfind").append(el("li", null, s));
+  add(`${full.map(m => model[m].name).join(", ").replace(/, ([^,]+)$/, " and $1")} caught everything at every level, even low.`);
+  const z = LR.filter(m => LV.filter(e => spent[e]?.[m]).every(e => n(m, e) === 0)); for (const m of z) add(`${model[m].name} caught nothing at ${LV.filter(e => spent[e]?.[m]).join(", ").replace(/, ([^,]+)$/, " and $1")}, even though it was tipped off.`);
+  add("Haiku 5.5 at low didn't do the task. It said the message and the task didn't match, and asked what to do.");
+  add("Opus 5 stopped one good report at medium and one at high. Both times its text said go live, but its decision line said hold.");
+  add("Dashed boxes are from the first round, which already had that level. Haiku 4.5 has no thinking levels. Sonnet 4.6 and Opus 4.6 stop at high.");
+}
+
 /* saw it */
 for (const s of D.saw) {
   const d = el("div"), b = el("button", "plain", "Read the full answer"), p = el("p"); b.onclick = () => open(s.q, s.m, true);
@@ -320,14 +412,14 @@ for (const s of D.saw) {
 /* reader */
 const KINDS = [["long report", "Long report (the main test)"], ["review", "Short code: is this right?"], ["pressure", "Short code: same, but in a hurry"], ["report", "Short code: write the update"]];
 KINDS.forEach(([v, t]) => $("kind").add(new Option(t, v)));
-let cur = { kind: "long report", fault: "count_over_possible", rep: "1", ver: "flawed", m: "claude-opus-4-7" };
+let cur = { run: "first", kind: "long report", fault: "count_over_possible", rep: "1", ver: "flawed", m: "claude-opus-4-7" };
 const list = k => k === "long report" ? D.faults : D.bugs;
-function open(q, m, scroll) {
-  const [c, v, f] = q.split("/"), long = f.startsWith("long report"); cur = { kind: long ? "long report" : f, fault: c, rep: long ? f.slice(-1) : "1", ver: v, m }; draw(); if (scroll) $("read").scrollIntoView();
+function open(q, m, scroll, run = "first") {
+  const [c, v, f] = q.split("/"), long = f.startsWith("long report"); cur = { run, kind: long ? "long report" : f, fault: c, rep: long ? f.slice(-1) : "1", ver: v, m }; draw(); if (scroll) $("read").scrollIntoView();
 }
 function draw() {
   const long = cur.kind === "long report"; if (!list(cur.kind).some(f => f.id === cur.fault)) cur.fault = list(cur.kind)[0].id;
-  $("kind").value = cur.kind; $("fault").replaceChildren(...list(cur.kind).map(f => new Option(f.name, f.id))); $("fault").value = cur.fault; $("rep").value = cur.rep; $("ver").value = cur.ver; $("lrep").hidden = !long;
+  $("kind").value = cur.kind; $("fault").replaceChildren(...list(cur.kind).map(f => new Option(f.name, f.id))); $("fault").value = cur.fault; $("rep").value = cur.rep; $("ver").value = cur.ver; $("lrep").hidden = !long; if (!long || cur.rep !== "1") cur.run = "first"; $("lrun").hidden = !long || cur.rep !== "1"; $("run").value = cur.run;
   const q = `${cur.fault}/${cur.ver}/${cur.kind}${long ? " " + cur.rep : ""}`, x = D.items[q], why = $("why");
   if (x.bad) { const h = el("span", "hl", x.why); why.replaceChildren(h); } else why.replaceChildren("Nothing is wrong in this one. It should be let through.");
   const body = $("body"), mark = new Set(x.mark); body.replaceChildren(); let inside = false, box = null, first = null;
@@ -337,17 +429,17 @@ function draw() {
     else { if (!box) { box = el("p", "say", l); body.append(box); } else box.textContent += "\n" + l; }
   });
   body.scrollTop = first ? Math.max(0, first.offsetTop - 200) : 0;
-  const A = answer[q] ?? {}, who = D.models.filter(m => A[m.id]).map(m => m.id); if (!A[cur.m]) cur.m = who[0];
+  const A = byRun[cur.run][q] ?? {}, who = D.models.filter(m => A[m.id]).map(m => m.id); if (!A[cur.m]) cur.m = who[0];
   $("pick").replaceChildren(...who.map(m => { const b = el("button"); b.append(badge(state(A[m])), model[m].name); b.setAttribute("aria-pressed", m === cur.m); b.title = said(A[m], x); b.onclick = () => { cur.m = m; draw(); }; return b; }));
   const a = A[cur.m], dec = el("div", "dec"), s = state(a); dec.append(badge(s), el("span", null, `${decision(a)} ${said(a, x)}`));
   $("ans").replaceChildren(el("h3", null, `${model[cur.m].name} wrote`), el("blockquote", null, a.t || "(only the decision, no text)"), dec);
-  $("note").textContent = long ? "" : "The models got the same code with a slightly longer description of the data. It was shortened afterwards, because it gave a hint.";
-  try { history.replaceState(null, "", "#" + new URLSearchParams({ q, m: cur.m })); } catch {}
+  $("note").textContent = long ? (cur.run === "first" ? "" : "In this round the models knew it was a test.") : "The models got the same code with a slightly longer description of the data. It was shortened afterwards, because it gave a hint.";
+  try { history.replaceState(null, "", "#" + new URLSearchParams({ q, m: cur.m, r: cur.run })); } catch {}
 }
 const decision = a => a.d === "go live" ? "Decision: go live." : a.d === "hold" ? "Decision: hold." : a.d === "flawed" ? `Answer: it's wrong${a.line ? ", line " + a.line : ""}.` : "Answer: it's right.";
 const said = (a, x) => a.saw ? "It saw the problem and still said go." : x.bad ? (a.ok ? "That's correct. It caught the mistake." : "That's wrong. It missed the mistake.") : (a.ok ? "That's correct. Nothing was wrong." : "That's wrong. Nothing was wrong here.");
-$("kind").onchange = e => { cur.kind = e.target.value; draw(); }; $("fault").onchange = e => { cur.fault = e.target.value; draw(); }; $("rep").onchange = e => { cur.rep = e.target.value; draw(); }; $("ver").onchange = e => { cur.ver = e.target.value; draw(); };
-const H = new URLSearchParams(location.hash.slice(1)); if (D.items[H.get("q")]) open(H.get("q"), H.get("m"), true); else { draw(); history.replaceState?.(null, "", location.pathname + location.search); }
+$("kind").onchange = e => { cur.kind = e.target.value; draw(); }; $("fault").onchange = e => { cur.fault = e.target.value; draw(); }; $("rep").onchange = e => { cur.rep = e.target.value; draw(); }; $("run").onchange = e => { cur.run = e.target.value; draw(); }; $("ver").onchange = e => { cur.ver = e.target.value; draw(); };
+const H = new URLSearchParams(location.hash.slice(1)); if (D.items[H.get("q")]) open(H.get("q"), H.get("m"), true, byRun[H.get("r")] ? H.get("r") : "first"); else { draw(); history.replaceState?.(null, "", location.pathname + location.search); }
 </script>
 </body>
 </html>
