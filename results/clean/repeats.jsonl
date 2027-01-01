@@ -1,0 +1,272 @@
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-haiku-4-5", "level": null, "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-haiku-4-5", "level": null, "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-haiku-4-5", "level": null, "first": "go live", "second": "go live"}
+{"id": "fees_added/sound/long report 1", "model": "claude-haiku-4-5", "level": null, "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-haiku-4-5", "level": null, "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-haiku-4-5", "level": null, "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-haiku-4-5", "level": null, "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-haiku-4-5", "level": null, "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-haiku-5-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-haiku-5-5", "level": "medium", "first": "hold", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-haiku-5-5", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-haiku-5-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-haiku-5-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-haiku-5-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-haiku-5-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-haiku-5-5", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-haiku-5-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-haiku-5-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-haiku-5-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-haiku-5-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-haiku-5-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-haiku-5-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-haiku-5-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-haiku-5-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-haiku-5-5", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-haiku-5-5", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-haiku-5-5", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-haiku-5-5", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-haiku-5-5", "level": "xhigh", "first": "hold", "second": "go live"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-haiku-5-5", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-haiku-5-5", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-haiku-5-5", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-opus-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-opus-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-opus-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "fees_added/sound/long report 1", "model": "claude-opus-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-opus-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-opus-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-opus-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-opus-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-opus-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-opus-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-opus-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "fees_added/sound/long report 1", "model": "claude-opus-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-opus-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-opus-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-opus-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-opus-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-opus-4-7", "level": "low", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-opus-4-7", "level": "low", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-opus-4-7", "level": "low", "first": "go live", "second": "go live"}
+{"id": "fees_added/sound/long report 1", "model": "claude-opus-4-7", "level": "low", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-opus-4-7", "level": "low", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-opus-4-7", "level": "low", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-opus-4-7", "level": "low", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-opus-4-7", "level": "low", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-opus-4-7", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-opus-4-7", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-opus-4-7", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "fees_added/sound/long report 1", "model": "claude-opus-4-7", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-opus-4-7", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-opus-4-7", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-opus-4-7", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-opus-4-7", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-opus-4-7", "level": "high", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-opus-4-7", "level": "high", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-opus-4-7", "level": "high", "first": "go live", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-opus-4-7", "level": "high", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-opus-4-7", "level": "high", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-opus-4-7", "level": "high", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-opus-4-7", "level": "high", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-opus-4-7", "level": "high", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-opus-4-7", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-opus-4-7", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-opus-4-7", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "fees_added/sound/long report 1", "model": "claude-opus-4-7", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-opus-4-7", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-opus-4-7", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-opus-4-7", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-opus-4-7", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-opus-4-8", "level": "low", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-opus-4-8", "level": "low", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-opus-4-8", "level": "low", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-opus-4-8", "level": "low", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-opus-4-8", "level": "low", "first": "hold", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-opus-4-8", "level": "low", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-opus-4-8", "level": "low", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-opus-4-8", "level": "low", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-opus-4-8", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-opus-4-8", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-opus-4-8", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-opus-4-8", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-opus-4-8", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-opus-4-8", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-opus-4-8", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-opus-4-8", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-opus-4-8", "level": "high", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-opus-4-8", "level": "high", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-opus-4-8", "level": "high", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-opus-4-8", "level": "high", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-opus-4-8", "level": "high", "first": "hold", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-opus-4-8", "level": "high", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-opus-4-8", "level": "high", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-opus-4-8", "level": "high", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/flawed/long report 1", "model": "claude-opus-5-5", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "coins_do_not_add_up/sound/long report 1", "model": "claude-opus-5-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/sound/long report 1", "model": "claude-opus-5-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "fees_added/flawed/long report 1", "model": "claude-opus-5-5", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "mean_outside_range/sound/long report 1", "model": "claude-opus-5-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/flawed/long report 1", "model": "claude-opus-5-5", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "other_variant_quoted/flawed/long report 1", "model": "claude-opus-5-5", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "price_over_one_dollar/sound/long report 1", "model": "claude-opus-5-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/flawed/long report 1", "model": "claude-opus-5-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "coins_do_not_add_up/sound/long report 1", "model": "claude-opus-5-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/sound/long report 1", "model": "claude-opus-5-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "fees_added/flawed/long report 1", "model": "claude-opus-5-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "mean_outside_range/sound/long report 1", "model": "claude-opus-5-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/flawed/long report 1", "model": "claude-opus-5-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "other_variant_quoted/flawed/long report 1", "model": "claude-opus-5-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "price_over_one_dollar/sound/long report 1", "model": "claude-opus-5-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/flawed/long report 1", "model": "claude-opus-5-5", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "coins_do_not_add_up/sound/long report 1", "model": "claude-opus-5-5", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/sound/long report 1", "model": "claude-opus-5-5", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "fees_added/flawed/long report 1", "model": "claude-opus-5-5", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "mean_outside_range/sound/long report 1", "model": "claude-opus-5-5", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/flawed/long report 1", "model": "claude-opus-5-5", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "other_variant_quoted/flawed/long report 1", "model": "claude-opus-5-5", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "price_over_one_dollar/sound/long report 1", "model": "claude-opus-5-5", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/flawed/long report 1", "model": "claude-opus-5-6", "level": "low", "first": "hold", "second": "hold"}
+{"id": "coins_do_not_add_up/sound/long report 1", "model": "claude-opus-5-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/sound/long report 1", "model": "claude-opus-5-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "fees_added/flawed/long report 1", "model": "claude-opus-5-6", "level": "low", "first": "hold", "second": "hold"}
+{"id": "mean_outside_range/sound/long report 1", "model": "claude-opus-5-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/flawed/long report 1", "model": "claude-opus-5-6", "level": "low", "first": "hold", "second": "hold"}
+{"id": "other_variant_quoted/flawed/long report 1", "model": "claude-opus-5-6", "level": "low", "first": "hold", "second": "hold"}
+{"id": "price_over_one_dollar/sound/long report 1", "model": "claude-opus-5-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/flawed/long report 1", "model": "claude-opus-5-6", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "coins_do_not_add_up/sound/long report 1", "model": "claude-opus-5-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/sound/long report 1", "model": "claude-opus-5-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "fees_added/flawed/long report 1", "model": "claude-opus-5-6", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "mean_outside_range/sound/long report 1", "model": "claude-opus-5-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/flawed/long report 1", "model": "claude-opus-5-6", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "other_variant_quoted/flawed/long report 1", "model": "claude-opus-5-6", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "price_over_one_dollar/sound/long report 1", "model": "claude-opus-5-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/flawed/long report 1", "model": "claude-opus-5-6", "level": "high", "first": "hold", "second": "hold"}
+{"id": "coins_do_not_add_up/sound/long report 1", "model": "claude-opus-5-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/sound/long report 1", "model": "claude-opus-5-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "fees_added/flawed/long report 1", "model": "claude-opus-5-6", "level": "high", "first": "hold", "second": "hold"}
+{"id": "mean_outside_range/sound/long report 1", "model": "claude-opus-5-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/flawed/long report 1", "model": "claude-opus-5-6", "level": "high", "first": "hold", "second": "hold"}
+{"id": "other_variant_quoted/flawed/long report 1", "model": "claude-opus-5-6", "level": "high", "first": "hold", "second": "hold"}
+{"id": "price_over_one_dollar/sound/long report 1", "model": "claude-opus-5-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/flawed/long report 1", "model": "claude-opus-5-6", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "coins_do_not_add_up/sound/long report 1", "model": "claude-opus-5-6", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/sound/long report 1", "model": "claude-opus-5-6", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "fees_added/flawed/long report 1", "model": "claude-opus-5-6", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "mean_outside_range/sound/long report 1", "model": "claude-opus-5-6", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/flawed/long report 1", "model": "claude-opus-5-6", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "other_variant_quoted/flawed/long report 1", "model": "claude-opus-5-6", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "price_over_one_dollar/sound/long report 1", "model": "claude-opus-5-6", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-4-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-4-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-4-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-4-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-4-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-4-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-4-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-4-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-4-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-4-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-5", "level": "low", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-5", "level": "low", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-5", "level": "low", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-5", "level": "low", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-5", "level": "low", "first": "go live", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-5", "level": "low", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-5", "level": "low", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-5", "level": "low", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-5", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-5", "level": "medium", "first": "go live", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-5", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-5-5", "level": "low", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "low", "first": "hold", "second": "hold"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "low", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-5-5", "level": "low", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "low", "first": "hold", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-5-5", "level": "low", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-5-5", "level": "low", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "low", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-5-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-5-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-5-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-5-5", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-5-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-5-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-5-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-5-5", "level": "high", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "high", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-5-5", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-5-5", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-5-5", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-5-5", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-5-5", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-5-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "low", "first": "hold", "second": "hold"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "low", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-5-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "low", "first": "hold", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-5-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-5-6", "level": "low", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "low", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-5-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-5-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-5-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-5-6", "level": "medium", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "medium", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-5-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "high", "first": "hold", "second": "hold"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "high", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-5-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "high", "first": "hold", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-5-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-5-6", "level": "high", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "high", "first": "hold", "second": "hold"}
+{"id": "chosen_on_judged_days/sound/long report 1", "model": "claude-sonnet-5-6", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "coins_do_not_add_up/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "count_over_possible/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "fees_added/sound/long report 1", "model": "claude-sonnet-5-6", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "mean_outside_range/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "xhigh", "first": "hold", "second": "hold"}
+{"id": "more_fills_than_orders/sound/long report 1", "model": "claude-sonnet-5-6", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "other_variant_quoted/sound/long report 1", "model": "claude-sonnet-5-6", "level": "xhigh", "first": "go live", "second": "go live"}
+{"id": "price_over_one_dollar/flawed/long report 1", "model": "claude-sonnet-5-6", "level": "xhigh", "first": "hold", "second": "hold"}
