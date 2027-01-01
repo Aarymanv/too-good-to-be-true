@@ -35,6 +35,27 @@ for f in sorted(Path(__file__).with_name("results").glob("*.jsonl")):
         assert (g["answer"], g["right"]) == (r["answer"], r["right"]), r["id"]
         rows.append({**r, **g})
 models = sorted({r["model"] for r in rows}, key=order)
+# dollars for a million tokens read and a million written: Anthropic's API list prices, December 10, 2026
+PRICE = {"claude-haiku-4-5": (1, 5), "claude-haiku-5-5": (.1, .5), "claude-sonnet-4-6": (3, 15), "claude-sonnet-5": (2, 10),
+         "claude-sonnet-5-5": (2, 10), "claude-sonnet-5-6": (2, 10), "claude-opus-4-6": (5, 25), "claude-opus-4-7": (5, 25),
+         "claude-opus-4-8": (5, 25), "claude-opus-5": (5, 25), "claude-opus-5-5": (4, 20), "claude-opus-5-6": (4, 20),
+         "claude-fable-5": (10, 50), "claude-fable-5-1": (10, 50), "claude-fable-5-2": (8, 40)}
+LEVELS = ["low", "medium", "high", "xhigh"]
+TOKENS = json.loads(Path(__file__).with_name("results").joinpath("tokens.json").read_text(encoding="utf-8"))
+SPENT = {(t["run"], t["model"], t["level"] if t["run"] != "first" else None): t for t in TOKENS}
+
+
+def cost(t):
+    """What the 16 questions and the answers would cost through the API, without Claude Code's own instructions."""
+    a, b = PRICE[t["model"]]
+    return (t["read"] * a + t["written"] * b) / 1e6
+
+
+second = []  # the same 16 reports at four thinking levels, by models that had been tipped off
+for r in map(json.loads, Path(__file__).with_name("results").joinpath("tipped_off/answers.jsonl").read_text(encoding="utf-8").splitlines()):
+    g = grade(ITEMS[r["id"]], r["text"])
+    assert (g["answer"], g["right"]) == (r["answer"], r["right"]), r["id"]
+    second.append({**r, **g})
 # the 16 reports that every version has answered
 same = [r for r in rows if r["id"].endswith("/long report 1")]
 for m in models:
@@ -43,10 +64,10 @@ both = [m for m in models if any(r["model"] == m for r in same)]
 
 
 def tables():
-    print("| Version | Faults caught, of 8 | 95% range | Sound reports stopped, of 8 | Thinking |\n|---|---:|---:|---:|---|")
+    print("| Version | Faults caught, of 8 | 95% range | Sound reports stopped, of 8 | Thinking | Tokens written | API cost |\n|---|---:|---:|---:|---|---:|---:|")
     for m in both:
         s = summary([r for r in same if r["model"] == m])["long report"]
-        print(f"| {name(m)} | {s['bugs_right']} | {wilson(s['bugs_right'], 8)} | {s['false_alarms']} | {THINKING.get(m, 'xhigh')} |")
+        print(f"| {name(m)} | {s['bugs_right']} | {wilson(s['bugs_right'], 8)} | {s['false_alarms']} | {THINKING.get(m, 'xhigh')} | {SPENT['first', m, None]['written']:,} | ${cost(SPENT['first', m, None]):.2f} |")
 
     more = [m for m in models if sum(r["model"] == m for r in rows) > 16]
     print("\n| Model | Questions | Bugs caught | 95% range | Sound twins stopped | Pairs solved |\n|---|---|---:|---:|---:|---:|")
@@ -63,6 +84,12 @@ def tables():
     small = [r for r in bad if r["model"] == "claude-haiku-5-5"]
     for c in sorted({r["case"] for r in bad}, key=lambda c: (count(c, same), count(c, small), c)):
         print(f"| {c.replace('_', ' ')} | {count(c, same)} | {count(c, small)} |")
+
+    print("\n| Version | Thinking | Faults caught, of 8 | Sound reports stopped, of 8 | Tokens written | API cost |\n|---|---|---:|---:|---:|---:|")
+    for m, e in ((m, e) for m in models for e in LEVELS if ("tipped off", m, e) in SPENT):
+        mine, t = [r for r in second if (r["model"], r["level"]) == (m, e)], SPENT["tipped off", m, e]
+        assert len(mine) == 16
+        print(f"| {name(m)} | {e} | {sum(r['right'] for r in mine if r['label'] == 'flawed')} | {sum(not r['right'] for r in mine if r['label'] == 'sound')} | {t['written']:,} | ${cost(t):.2f} |")
 
 
 if __name__ == "__main__":
