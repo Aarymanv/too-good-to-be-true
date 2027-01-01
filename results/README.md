@@ -110,6 +110,7 @@ On a laptop with a 12 GB graphics card, through Ollama, one report at a time, al
 | Qwen 3.5 9B | 0 | 0 | 0 |
 | Gemma 4 12B | 0 | 2 | 0 |
 | Granite 4.2 8B | 0 | 0 | 0 |
+| Ministral 3 14B | 0 | 0 | 0 |
 
 ## Which mistakes are hard to see for Claude
 
