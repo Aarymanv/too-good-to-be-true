@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from prompt import grade, load
-from results import LEVELS, clean, first, models, name, order, repeats, spent, tipped
+from results import LEVELS, clean, company, family, first, models, name, open_models, openai, order, repeats, spent, tipped
 
 HERE = Path(__file__).parent
 ITEMS = {r["id"]: r for r in load()}
@@ -126,7 +126,7 @@ if __name__ == "__main__":
             x["mark"] = marked(r)
             x["why"] = explain(r["case"], r["prompt"]) if r["framing"] == "long report" else BUGS[r["case"]][1]
         items[i] = x
-    for run, rs in (("clean", clean), ("first", first), ("tipped", tipped)):
+    for run, rs in (("clean", clean + openai + open_models), ("first", first), ("tipped", tipped)):
         for r in rs:
             a = dict(q=r["id"], r=run if run == "first" else f"{run}/{r['level'] or 'none'}", m=r["model"],
                      t=re.sub(r"\{[^{}]*\}\s*$", "", r["text"]).strip(), d=r["answer"], ok=r["right"])
@@ -139,13 +139,13 @@ if __name__ == "__main__":
     text = {(r["model"], r["level"], r["id"]): r for r in clean}
     for m, e, c, q in SAW:
         assert text[m, e, f"{c}/flawed/long report 1"].get("saw") and q in text[m, e, f"{c}/flawed/long report 1"]["text"], (m, e, c)
-    board = sorted({r["model"] for r in clean}, key=order)
-    caught = {c: sum(r["right"] for r in clean if r["case"] == c and r["label"] == "flawed") for c in SHORT}
+    board = sorted({r["model"] for r in clean + openai + open_models}, key=order)
+    caught = {c: sum(r["right"] for r in clean + openai if r["case"] == c and r["label"] == "flawed") for c in SHORT}
     told = items["count_over_possible/flawed/long report 1"]["p"].split("```")
     data = dict(
-        models=[dict(id=m, name=name(m), family=m.split("-")[1]) for m in models],
+        models=[dict(id=m, name=name(m), family=family(m), co=company(m)) for m in models],
         board=board,
-        levels={m: [e or "none" for e in LEVELS if any(r["model"] == m and r["level"] == e for r in clean)] for m in board},
+        levels={m: [e or "none" for e in LEVELS if any(r["model"] == m and r["level"] == e for r in clean + openai + open_models)] for m in board},
         faults=[dict(id=c, name=SHORT[c], tests=TESTS[c][0], so=TESTS[c][1]) for c in sorted(SHORT, key=lambda c: (-caught[c], list(SHORT).index(c)))],
         bugs=[dict(id=c, name=v[0]) for c, v in BUGS.items()],
         saw=[dict(m=m, r=f"clean/{e}", q=f"{c}/flawed/long report 1", said=q) for m, e, c, q in SAW],
@@ -155,6 +155,7 @@ if __name__ == "__main__":
         files=dict(
             message=file("sent/clean/message.md", "What each model was asked, word for word. In the second run of each pair it says tuesday.md instead of monday.md."),
             helper=file("sent/clean/helpers/desk-25.md", "Sets the model and the thinking level, and gives one line of instructions. There are 43 of these, one for each model and level. They differ only in number, model and level."),
+            openai=file("sent/openai/message.md", "What each OpenAI model was asked, word for word. The eight reports follow right behind it, in the same text. Model and thinking level were set in Codex."),
             monday=file("sent/clean/monday.md", "Eight reports in a row: four with a mistake, four without."),
             tuesday=file("sent/clean/tuesday.md", "The other eight: the same eight pairs, with the broken and the good copies swapped.")),
         items=items, answers=answers)
