@@ -1,6 +1,6 @@
 # Everything the models were sent
 
-## Clean round (the main result)
+## Claude (the main round)
 
 | File | What it is |
 |---|---|
@@ -11,7 +11,19 @@
 
 Each model did both files, in two separate runs. Claude Code adds its own standard notes to every run. They are the same for all models and are not copied here.
 
-## Earlier rounds
+## OpenAI
+
+| File | What it is |
+|---|---|
+| [openai/message.md](openai/message.md) | The request. The text of monday.md or tuesday.md follows right behind it. |
+
+Model and thinking level were set in Codex. Codex adds its own standard notes.
+
+## Open models
+
+They got one report at a time, exactly as it stands in `items.jsonl`.
+
+## Earlier Claude rounds
 
 | File | What it is |
 |---|---|
