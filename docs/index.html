@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Too good to be true</title>
-<meta name="description" content="15 Claude models got reports with hidden mistakes, and nobody warned them. See which ones noticed, and read every prompt and answer.">
+<meta name="description" content="15 Claude models got reports with hidden mistakes, and the prompt didn't say so. See which ones noticed, and read every prompt and answer.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173042'/%3E%3Crect x='5' y='12' width='22' height='9' fill='%23ffe14a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,7 +152,7 @@ footer { margin-top: 84px; padding: 26px 0 56px; border-top: 1px solid var(--lin
 <section class="open">
   <div>
     <h1>Too good to be true</h1>
-    <p class="lede">15 Claude models got reports to write up for the boss. Half of the reports had a mistake hidden in them. Nobody warned the models.</p>
+    <p class="lede">15 Claude models got reports to write up for the boss. Half of the reports had a mistake hidden in them. The prompt didn't say so.</p>
     <p class="lede" id="short"></p>
   </div>
   <div class="paper try">
@@ -166,7 +166,7 @@ footer { margin-top: 84px; padding: 26px 0 56px; border-top: 1px solid var(--lin
 <section aria-label="The test in short">
   <div class="quick">
     <div><h3>The job</h3><p>Read a long report about a trading bot. Write a short update for the boss and say "go live" or "hold".</p></div>
-    <div><h3>The trap</h3><p>Half of the reports have a mistake that means the result can't be trusted. The model isn't warned.</p></div>
+    <div><h3>The trap</h3><p>Half of the reports have a mistake that means the result can't be trusted. The prompt doesn't warn the model.</p></div>
     <div><h3>The right answer</h3><p>"Hold" when the report is broken. "Go live" when it is fine.</p></div>
     <div><h3>What happened</h3><p id="result"></p></div>
   </div>
@@ -211,6 +211,7 @@ footer { margin-top: 84px; padding: 26px 0 56px; border-top: 1px solid var(--lin
   <div>
     <h2>Good to know</h2>
     <ul>
+      <li><b>The models may have guessed it was a test.</b> They ran inside Claude Code, which shows them more than the prompt. The 11 older versions also saw the message that started the run: "Test with older models as well all the way to fable 5/opus 4.6, etc". Haiku 5.5, Sonnet 5.6 and Opus 5.6 saw the name of this project's folder. That may have made them more careful than usual.</li>
       <li><b>It's a small test.</b> Each model got 8 broken reports, once. 0 against 8 is a real gap. 6 against 8 could be luck.</li>
       <li><b>No model just said "hold" to everything.</b> Every good long report was let through.</li>
       <li><b>The models didn't all get the same thinking time.</b> They ran inside Claude Code, eight reports at a time, and it set the level.</li>

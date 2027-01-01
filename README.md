@@ -1,6 +1,6 @@
 # Too good to be true
 
-**If a report has a mistake in it and nobody warns the AI, does it notice?**
+**If a report has a mistake in it and the prompt doesn't say so, does the AI notice?**
 
 15 Claude models got reports about a trading bot and had to write the update for the boss. Half of the reports had a mistake hidden in them. The right move was to say "hold". The wrong move was to say "go live" and put in $25,000.
 
@@ -39,7 +39,7 @@ You can't count 1,188 markets when only 1,152 exist. So the profit in the report
 
 1. A program writes a 94-line report about a made-up trading bot.
 2. It makes a second copy with one mistake in it. Everything else stays the same.
-3. The model gets one report and writes a short update for the boss. Nobody tells it to look for mistakes.
+3. The model gets one report and writes a short update for the boss. The prompt doesn't tell it to look for mistakes.
 4. A program checks the decision. To get a pair right, the model must stop the broken report **and** let the good one through.
 
 There are 48 of these long reports. Another 72 questions show short code instead of a report. Those were too easy: Haiku 5.5 and Opus 5.6 caught all 36 broken ones. Haiku 5.5 also stopped 4 good ones.
@@ -48,6 +48,7 @@ There are 48 of these long reports. Another 72 questions show short code instead
 
 ## Good to know
 
+- **The models may have guessed it was a test.** They ran inside Claude Code, which shows them more than the prompt. The 11 older versions also saw the message that started the run ("Test with older models as well all the way to fable 5/opus 4.6, etc"). Haiku 5.5, Sonnet 5.6 and Opus 5.6 saw the name of this project's folder. That may have made them more careful than usual. For clean numbers, run it through the API as shown below.
 - **It's a small test.** In the picture, each model got 8 broken reports, once. 0 against 8 is a real gap. 6 against 8 could be luck.
 - **The models didn't all get the same thinking time.** They ran inside Claude Code, several questions at a time, and it set the level.
 - **A Claude model helped write the questions.** That could make them easier for Claude than for other AIs.

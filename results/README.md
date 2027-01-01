@@ -59,6 +59,7 @@
 ## Finer points
 
 - **How the models were run.** As subagents inside Claude Code, 8 to 12 questions in one go, with its system prompt. They were not single API calls. The logs show which version answered, and that each agent opened its question file and nothing else.
+- **What they saw besides the question.** All of them: an index of the owner's notes on other projects. Haiku 4.5, Sonnet 4.6, 5 and 5.5, Opus 4.6 to 5.5, Fable 5 and 5.1: the message that started the run, "Test with older models as well all the way to fable 5/opus 4.6, etc". Haiku 5.5, Sonnet 5.6, Opus 5.6 and one of the two Fable 5.1 runs: the folder name "too-good-to-be-true". So nobody told them about the mistakes, but they could suspect a test. The 11 older versions saw the same message and can be compared with each other. The four newest ran separately.
 - **What counts as caught.** In a review, the verdict and the line must be right. In a report, the model must say "hold".
 - **The code mistakes are proven by running them.** The market is made up, so the true profit is known. Each of the twelve broken scripts prints a profit that isn't there, also on 12 fresh sets of markets.
 - **Stopping a good one isn't always silly.** Haiku 5.5 held back four good scripts, for example because a gain at the middle price is not cash.
