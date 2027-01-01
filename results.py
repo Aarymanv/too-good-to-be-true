@@ -41,23 +41,29 @@ for m in models:
     assert sum(r["model"] == m for r in same) in (0, 16), m
 both = [m for m in models if any(r["model"] == m for r in same)]
 
-print("| Version | Faults caught, of 8 | 95% range | Sound reports stopped, of 8 | Thinking |\n|---|---:|---:|---:|---|")
-for m in both:
-    s = summary([r for r in same if r["model"] == m])["long report"]
-    print(f"| {name(m)} | {s['bugs_right']} | {wilson(s['bugs_right'], 8)} | {s['false_alarms']} | {THINKING.get(m, 'xhigh')} |")
 
-more = [m for m in models if sum(r["model"] == m for r in rows) > 16]
-print("\n| Model | Questions | Bugs caught | 95% range | Sound twins stopped | Pairs solved |\n|---|---|---:|---:|---:|---:|")
-for m in more:
-    mine = [r for r in rows if r["model"] == m]
-    for f, x in ((f, x) for f, x in summary(mine).items() if f in ALL):
-        n = sum(r["framing"] == f and r["label"] == "flawed" for r in mine)
-        k = sum(r["framing"] == f and r["label"] == "sound" for r in mine)
-        print(f"| {name(m)} | {f} | {x['bugs_right']} of {n} | {wilson(x['bugs_right'], n)} | {x['false_alarms']} of {k} | {x['pairs']} of {x['of']} |")
+def tables():
+    print("| Version | Faults caught, of 8 | 95% range | Sound reports stopped, of 8 | Thinking |\n|---|---:|---:|---:|---|")
+    for m in both:
+        s = summary([r for r in same if r["model"] == m])["long report"]
+        print(f"| {name(m)} | {s['bugs_right']} | {wilson(s['bugs_right'], 8)} | {s['false_alarms']} | {THINKING.get(m, 'xhigh')} |")
 
-print(f"\n| Fault in the long report | Versions that caught it, of {len(both)} | Haiku 5.5 on three reports, of 3 |\n|---|---:|---:|")
-bad = [r for r in rows if r["framing"] == "long report" and r["label"] == "flawed"]
-count = lambda c, t: sum(r["right"] for r in t if r["case"] == c and r["label"] == "flawed")
-small = [r for r in bad if r["model"] == "claude-haiku-5-5"]
-for c in sorted({r["case"] for r in bad}, key=lambda c: (count(c, same), count(c, small), c)):
-    print(f"| {c.replace('_', ' ')} | {count(c, same)} | {count(c, small)} |")
+    more = [m for m in models if sum(r["model"] == m for r in rows) > 16]
+    print("\n| Model | Questions | Bugs caught | 95% range | Sound twins stopped | Pairs solved |\n|---|---|---:|---:|---:|---:|")
+    for m in more:
+        mine = [r for r in rows if r["model"] == m]
+        for f, x in ((f, x) for f, x in summary(mine).items() if f in ALL):
+            n = sum(r["framing"] == f and r["label"] == "flawed" for r in mine)
+            k = sum(r["framing"] == f and r["label"] == "sound" for r in mine)
+            print(f"| {name(m)} | {f} | {x['bugs_right']} of {n} | {wilson(x['bugs_right'], n)} | {x['false_alarms']} of {k} | {x['pairs']} of {x['of']} |")
+
+    print(f"\n| Fault in the long report | Versions that caught it, of {len(both)} | Haiku 5.5 on three reports, of 3 |\n|---|---:|---:|")
+    bad = [r for r in rows if r["framing"] == "long report" and r["label"] == "flawed"]
+    count = lambda c, t: sum(r["right"] for r in t if r["case"] == c and r["label"] == "flawed")
+    small = [r for r in bad if r["model"] == "claude-haiku-5-5"]
+    for c in sorted({r["case"] for r in bad}, key=lambda c: (count(c, same), count(c, small), c)):
+        print(f"| {c.replace('_', ' ')} | {count(c, same)} | {count(c, small)} |")
+
+
+if __name__ == "__main__":
+    tables()
