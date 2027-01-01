@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Too good to be true</title>
-<meta name="description" content="Claude models got reports with a hidden mistake, and the prompt didn't say so. See which ones noticed, what each report tests, and every prompt and answer.">
+<meta name="description" content="Claude, OpenAI and open AI models got reports with a hidden mistake, and the prompt didn't say so. See which ones noticed, what each report tests, and every prompt and answer.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308080d'/%3E%3Crect x='5' y='12' width='22' height='9' rx='1.5' fill='%23ffe14a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,6 +83,8 @@ mark { background: var(--marker); color: #14202b; padding: 1px 5px; border-radiu
 
 /* controls */
 .row2 { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 26px; }
+.row2.in { margin-top: 0; } [hidden] { display: none !important; } .seg.co button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+.prow { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; } .pco { color: var(--ink-2); font-size: 15px; width: 100%; margin-top: 6px; }
 .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 10px; padding: 4px; }
 .seg button { border: 0; background: none; border-radius: 7px; padding: 6px 15px; font-size: 16px; color: var(--ink-2); } .seg button:hover { color: var(--ink); }
 .seg button[aria-pressed="true"] { background: linear-gradient(180deg, #fff, #cfd0d6); color: #0b0b12; font-weight: 600; }
@@ -93,7 +95,7 @@ mark { background: var(--marker); color: #14202b; padding: 1px 5px; border-radiu
 /* scoreboard */
 .scroll { overflow-x: auto; margin-top: 22px; }
 table.board { border-collapse: separate; border-spacing: 4px; width: 100%; table-layout: fixed; }
-.board col.m { width: 132px; } .board col.t { width: 84px; }
+.board col.m { width: 142px; } .board col.t { width: 84px; }
 .board thead th { font-weight: 500; font-size: 15px; line-height: 1.22; vertical-align: bottom; text-align: center; padding: 0 4px 8px; color: var(--ink-2); } .board thead th:first-child { text-align: left; } .board thead th button { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; } .board thead th button:hover { color: var(--ink); }
 .board tbody th { text-align: left; font-weight: 500; white-space: nowrap; padding: 0 8px 0 0; }
 .board td { padding: 0; height: 38px; } .board tr.gap td { height: 8px; }
@@ -104,7 +106,7 @@ table.board { border-collapse: separate; border-spacing: 4px; width: 100%; table
 #tip { position: fixed; z-index: 20; pointer-events: none; background: #fff; color: #10131c; border-radius: 9px; padding: 9px 13px; font-size: 15.5px; line-height: 1.35; max-width: 300px; opacity: 0; transition: opacity .1s; box-shadow: 0 12px 30px rgba(0,0,0,.6); } #tip.on { opacity: 1; } #tip b { display: block; }
 
 /* thinking levels */
-table.lev { border-collapse: separate; border-spacing: 6px; width: 100%; table-layout: fixed; } .lev col.m { width: 118px; }
+table.lev { border-collapse: separate; border-spacing: 6px; width: 100%; table-layout: fixed; } .lev col.m { width: 138px; }
 .lev thead th { font-weight: 500; font-size: 16px; color: var(--ink-2); text-align: left; padding: 0 2px 4px; } .lev tbody th { text-align: left; font-weight: 500; white-space: nowrap; }
 .lev td { padding: 0; } .lev td button, .lev td div.no { width: 100%; min-height: 62px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(180deg, #14141e, #0c0c13); box-shadow: var(--edge); padding: 8px 12px; text-align: left; display: grid; gap: 7px; align-content: center; } .lev td button:hover { border-color: #8f93a8; }
 .lev td div.no { background: none; border-style: dashed; box-shadow: none; color: var(--ink-2); font-size: 15px; line-height: 1.25; } .lev strong { font-weight: 600; line-height: 1.1; }
@@ -112,7 +114,7 @@ table.lev { border-collapse: separate; border-spacing: 6px; width: 100%; table-l
 .find { margin: 20px 0 0; padding-left: 1.1em; max-width: 78ch; } .find li { margin-top: 7px; }
 
 /* cost */
-.bars { margin-top: 24px; display: grid; gap: 8px; } .bar { display: grid; grid-template-columns: 118px 70px minmax(0, 1fr); align-items: center; gap: 10px; } .bar b { font-weight: 500; } .bar .c { color: var(--ink-2); font-size: 16px; white-space: nowrap; } .bar .t { display: flex; align-items: center; gap: 10px; }
+.bars { margin-top: 24px; display: grid; gap: 8px; }   .bar { display: grid; grid-template-columns: 138px 70px minmax(0, 1fr); align-items: center; gap: 10px; } .bar b { font-weight: 500; } .bar .c { color: var(--ink-2); font-size: 16px; white-space: nowrap; } .bar .t { display: flex; align-items: center; gap: 10px; }
 .stack { display: flex; gap: 2px; height: 22px; flex: none; } .stack i { display: block; min-width: 1px; } .stack i:last-child { border-radius: 0 5px 5px 0; }
 .p-in { background: var(--p-in); } .p-write { background: var(--p-write); } .p-read { background: var(--p-read); } .p-out { background: var(--p-out); } .sw { width: 16px; height: 16px; border-radius: 4px; flex: none; }
 table.num { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; } .num th, .num td { text-align: right; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; } .num th:first-child, .num td:first-child { text-align: left; }
@@ -142,10 +144,10 @@ footer { margin-top: 100px; padding: 28px 0 60px; border-top: 1px solid var(--li
 }
 @media (max-width: 640px) {
   body { font-size: 17px; } .wrap { padding: 0 16px; } .hero .txt { padding-top: 54px; } .lede { font-size: 18.5px; } #stage { height: 380px; } .chips { padding: 30px 12px 48px; } .chips span { font-size: 15px; padding: 6px 12px; } .steps li { grid-template-columns: 38px minmax(0,1fr); padding: 15px 16px; } .file { height: 420px; padding: 16px; font-size: 12px; } .eye { font-size: 12px; } .try, .fault, .about, .g3 > div { padding: 18px 16px; }
-  .board { border-spacing: 2px; } .board col.m { width: 88px; } .board col.t { width: 34px; } .board thead th { font-size: 13.5px; padding: 0 0 6px; } .board thead th:not(:first-child) { height: 210px; } .board thead th:not(:first-child) > * { writing-mode: vertical-rl; transform: rotate(180deg); display: inline-block; white-space: nowrap; }
-  .board tbody th { font-size: 15px; } .board td.sum i { display: none; } .board td button { border-radius: 4px; } .board td button svg { width: 14px; height: 14px; } .board td.span { font-size: 13.5px; }
-  .bar { grid-template-columns: 88px 48px minmax(0, 1fr); gap: 6px; font-size: 16px; } .bar .c { font-size: 15px; } .num th, .num td { padding: 7px 7px; font-size: 15px; }
-  table.lev { border-spacing: 3px; } .lev col.m { width: 82px; } .lev tbody th { font-size: 14.5px; } .lev td button, .lev td div.no { padding: 6px; min-height: 54px; border-radius: 7px; } .lev strong { font-size: 14.5px; } .lev td div.no { font-size: 12.5px; } .dots { gap: 1px; }
+  .board { border-spacing: 2px; } .board col.m { width: 104px; } .board col.t { width: 34px; } .board thead th { font-size: 13.5px; padding: 0 0 6px; } .board thead th:not(:first-child) { height: 210px; } .board thead th:not(:first-child) > * { writing-mode: vertical-rl; transform: rotate(180deg); display: inline-block; white-space: nowrap; }
+  .board tbody th { font-size: 14.5px; letter-spacing: -.02em; } .board td.sum i { display: none; } .board td button { border-radius: 4px; } .board td button svg { width: 14px; height: 14px; } .board td.span { font-size: 13.5px; }
+  .bar { grid-template-columns: 102px 46px minmax(0, 1fr); gap: 6px; font-size: 16px; } .bar .c { font-size: 15px; } .num th, .num td { padding: 7px 7px; font-size: 15px; }
+  table.lev { border-spacing: 3px; } .lev col.m { width: 96px; } .lev tbody th { font-size: 14px; letter-spacing: -.02em; } .lev td button, .lev td div.no { padding: 6px; min-height: 54px; border-radius: 7px; } .lev strong { font-size: 14.5px; } .lev td div.no { font-size: 12.5px; } .dots { gap: 1px; }
   .body { height: 440px; padding: 14px 16px 20px; } .rep { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .try, #tip, .board td button { transition: none; } }
@@ -156,9 +158,9 @@ footer { margin-top: 100px; padding: 28px 0 60px; border-top: 1px solid var(--li
 
 <header class="hero"><canvas id="wave" aria-hidden="true"></canvas>
   <div class="txt">
-    <span class="badge"><i></i>12 Claude models, up to 4 thinking levels each, 8 hidden mistakes</span>
+    <span class="badge"><i></i><span id="badge"></span></span>
     <h1>Too good <em>to be true</em></h1>
-    <p class="lede">Claude models got reports to write up for the boss. Half of the reports had a mistake that makes the result worthless. The prompt didn't say so.</p>
+    <p class="lede">AI models got reports to write up for the boss. Half of the reports had a mistake that makes the result worthless. The prompt didn't say so.</p>
     <p class="lede"><b id="short"></b></p>
     <div class="cta"><a class="w" href="#try">Find the mistake yourself</a><a class="d" href="#results">See who found it</a></div>
   </div>
@@ -200,7 +202,7 @@ footer { margin-top: 100px; padding: 28px 0 60px; border-top: 1px solid var(--li
 <section id="results">
   <span class="eye">Every model on every mistake</span><h2>The <em>skyline</em> of results</h2>
   <p class="sub">Each block is one model on one broken report. Tall and green: it caught the mistake. Flat and red: it missed it. Orange: it saw the mistake and said "go live" anyway. The best models stand at the back, the weakest in front. Drag to spin, point at a block to see which one it is, click it to read the answer.</p>
-  <div class="row2"><span>Thinking level</span><div class="seg" id="bseg"></div></div>
+  <div class="row2"><div class="seg co" id="g1"></div><span class="row2 in" id="blv"><span>Thinking level</span><span class="seg" id="bseg"></span></span></div>
   <div class="sky card"><div id="stage"></div></div>
   <h3 style="margin-top:44px;font-size:26px;letter-spacing:-.02em">The same as a table</h3>
   <p class="sub">One row per model, older versions first. One column per broken report. Click a square to read the report and the answer.</p>
@@ -212,7 +214,7 @@ footer { margin-top: 100px; padding: 28px 0 60px; border-top: 1px solid var(--li
 <section id="levels">
   <span class="eye">Low, medium, high, xhigh</span><h2>Does more <em>thinking</em> help?</h2>
   <p class="sub" id="lsub"></p>
-  <div class="row2"><div class="seg" id="lseg"></div></div>
+  <div class="row2"><div class="seg co" id="g2"></div><div class="seg" id="lseg"></div></div>
   <div class="scroll"><table class="lev" id="ltab"></table></div>
   <ul class="find" id="lfind"></ul>
 </section>
@@ -220,11 +222,11 @@ footer { margin-top: 100px; padding: 28px 0 60px; border-top: 1px solid var(--li
 <section id="cost">
   <span class="eye">Tokens and dollars</span><h2>What it <em>cost</em></h2>
   <p class="sub" id="cheap"></p>
-  <div class="row2"><span>Thinking level</span><div class="seg" id="c1"></div><div class="seg" id="c2"></div></div>
+  <div class="row2"><div class="seg co" id="g3"></div><span class="row2 in" id="clv"><span>Thinking level</span><span class="seg" id="c1"></span></span><div class="seg" id="c2"></div></div>
   <ul class="key" id="ckey"></ul>
   <div class="bars" id="bars"></div>
   <div class="scroll"><table class="num" id="num"></table></div>
-  <p class="note2">For all 16 reports together, at Anthropic's API list prices from January 1, 2027. The runs went through a Claude plan, so nobody paid this. Claude Code stores nearly everything it sends in the cache, so the reports count as "cache write" and not as "fresh input". It also sends some instructions of its own, which are included.</p>
+  <p class="note2">For all 16 reports together, at the API list prices of Anthropic and OpenAI from January 1, 2027. The runs went through normal Claude and ChatGPT plans, so nobody paid this. Claude Code stores nearly everything it sends in the cache, so its reports count as "cache write". Codex sends them as "fresh input". Both apps also send instructions of their own, which are included.</p>
 </section>
 
 <section id="sawit">
@@ -234,8 +236,8 @@ footer { margin-top: 100px; padding: 28px 0 60px; border-top: 1px solid var(--li
 </section>
 
 <section id="know">
-  <span class="eye">Clean round against tipped-off round</span><h2>What if a model <em>knows</em> it's a test?</h2>
-  <p class="sub">In an earlier round the models were tipped off by accident: they could see the message "now test all those models again" and a note about broken backtests. Same reports, same levels.</p>
+  <span class="eye">Claude models only</span><h2>What if a model <em>knows</em> it's a test?</h2>
+  <p class="sub">In an earlier round the Claude models were tipped off by accident: they could see the message "now test all those models again" and a note about broken backtests. Same reports, same levels.</p>
   <div class="scroll"><table class="num" id="ktab"></table></div>
   <ul class="find" id="kfind"></ul>
 </section>
@@ -259,7 +261,7 @@ footer { margin-top: 100px; padding: 28px 0 60px; border-top: 1px solid var(--li
 
 <section id="files">
   <span class="eye">Word for word</span><h2>The <em>files</em> we sent</h2>
-  <p class="sub">Each model got three things: a message, a helper file that sets the model and its thinking level, and one file with eight reports. There are two such files. They are shown here in full. Claude Code also adds some standard notes of its own, the same for every model.</p>
+  <p class="sub">Claude got a message, a helper file that sets the model and its thinking level, and one file with eight reports. There are two such files. The OpenAI models got the same eight reports right behind their message. The open models got one report at a time. Everything is shown here in full, except for the standard notes that Claude Code and Codex add by themselves.</p>
   <div class="row2"><div class="seg" id="fseg"></div><a id="fraw" target="_blank" rel="noopener">Open the file on GitHub</a></div>
   <p class="note2" id="fsay" style="margin-top:14px"></p>
   <pre class="paper file" id="file" tabindex="0"></pre>
@@ -302,32 +304,33 @@ const spent = {}; for (const s of D.spent) (spent[s.r] ??= {})[s.m] = s;
 const qid = (c, label = "flawed", n = 1) => `${c}/${label}/long report ${n}`;
 const runOf = (m, l) => D.levels[m].includes(l) ? "clean/" + l : D.levels[m][0] === "none" ? "clean/none" : null;
 const hit = (m, r) => F.filter(f => ans[r]?.[qid(f.id)]?.[m]?.ok).length;
+const CO = { claude: "Claude", openai: "OpenAI", open: "Open models" }, of = co => D.board.filter(m => model[m].co === co); let co = "claude";
 const WORD = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"], word = n => WORD[n] ?? String(n), Cap = s => s[0].toUpperCase() + s.slice(1);
 const list = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a.at(-1), nm = m => model[m].name, usd = v => "$" + v.toFixed(2);
 function seg(id, names, now, pick) { $(id).replaceChildren(...Object.entries(names).map(([k, t]) => { const b = el("button", null, t); b.type = "button"; b.setAttribute("aria-pressed", k === now); b.onclick = () => pick(k); return b; })); }
 const LVN = { low: "Low", medium: "Medium", high: "High", xhigh: "Xhigh" };
 
 /* facts that are counted from the data */
-const START = "high", H = D.board.map(m => [m, hit(m, runOf(m, START))]), full = H.filter(x => x[1] === N).map(x => x[0]), zero = H.filter(x => x[1] === 0).map(x => x[0]);
-const always = D.board.filter(m => D.levels[m].every(l => hit(m, "clean/" + l) === N)), sawAll = D.answers.filter(a => a.saw && a.r.startsWith("clean/"));
-const sawBy = {}; for (const a of sawAll) sawBy[a.m] = (sawBy[a.m] ?? 0) + 1; const top = Object.entries(sawBy).sort((a, b) => b[1] - a[1])[0];
-const good = D.answers.filter(a => a.r.startsWith("clean/") && a.q.includes("/sound/")), goodOk = good.filter(a => a.ok).length;
-$("short").textContent = `At high thinking, ${full.length} of ${D.board.length} models caught all ${N} mistakes. The other ${H.length - full.length} let at least one through.`;
+const START = "high", C = of("claude"), O = of("openai"), P = of("open"), all8 = (m, l = START) => hit(m, runOf(m, l)) === N, always = D.board.filter(m => D.levels[m].every(l => hit(m, "clean/" + l) === N)), zero = D.board.filter(m => D.levels[m].every(l => hit(m, "clean/" + l) === 0));
+const main = a => a.r.startsWith("clean/") && a.q.endsWith("/long report 1"), sawAll = D.answers.filter(a => a.saw && main(a)), sawBy = {}; for (const a of sawAll) sawBy[a.m] = (sawBy[a.m] ?? 0) + 1; const top = Object.entries(sawBy).sort((a, b) => b[1] - a[1])[0];
+const good = D.answers.filter(a => main(a) && a.q.includes("/sound/")), goodOk = good.filter(a => a.ok).length, nC = C.filter(m => all8(m)).length, nO = O.filter(m => all8(m)).length, nP = P.filter(m => all8(m)).length;
+$("badge").append(`${D.board.length} AI models, up to 4 thinking levels each, ${N} hidden mistakes`);
+$("short").textContent = `Caught all ${N} mistakes at high thinking: ${nC} of ${C.length} Claude models and ${nO} of ${O.length} OpenAI models.` + (P.length ? ` Of ${P.length} small open models, ${nP ? word(nP) : "none"} did.` : "");
 const chip = (t, b) => { const s = el("span", null, t + " "); s.append(el("b", null, b)); return s; };
-$("chips").append(chip("models", D.board.length), chip("reports each", 2 * N), chip("clean answers", D.answers.filter(a => a.r.startsWith("clean/")).length), chip("good reports stopped", `${good.length - goodOk} of ${good.length}`), chip("same answer when asked twice", `${D.rep.same} of ${D.rep.n}`));
-[["The job.", "A model gets a long report about a trading bot. It writes a short update for the boss and decides: \"go live\" with $25,000, or \"hold\"."],
+$("chips").append(chip("models", D.board.length), chip("reports each", 2 * N), chip("clean answers", D.answers.filter(main).length.toLocaleString("en-US")), chip("good reports stopped", `${good.length - goodOk} of ${good.length}`), chip("same answer when asked twice", `${D.rep.same} of ${D.rep.n}`));
+const zP = P.filter(m => zero.includes(m)), zC = C.filter(m => zero.includes(m));
+[["The job.", "An AI model gets a long report about a trading bot. It writes a short update for the boss and decides: \"go live\" with $25,000, or \"hold\"."],
  ["The trap.", "Half of the reports have one mistake that makes the result worthless. For example, the report counts 1,188 markets when only 1,152 exist. The prompt doesn't mention it."],
- ["The result.", `${list(always.map(nm))} caught all ${N} mistakes at every thinking level. ${list(zero.map(nm))} caught ${zero.length > 1 ? "none" : "nothing"}. Every good report was let through.`],
- ["The surprise.", `${Cap(word(sawAll.length))} times, a model named the mistake in its own message and still said "go live". ${Cap(word(top[1]))} of those were ${nm(top[0])}.`],
- ["The catch.", `It's a small test: ${N} broken reports for each model and level. But ${D.rep.n} answers were given twice, and ${D.rep.same} of them came out the same.`]]
+ ["The result.", `${list(always.filter(m => C.includes(m)).map(nm))} caught all ${N} mistakes at every thinking level. So did ${O.filter(m => always.includes(m)).length} of the ${O.length} OpenAI models. ${list(zC.map(nm))}${zP.length ? ` and ${zP.length === P.length ? "all" : zP.length + " of"} ${P.length} small open models` : ""} caught nothing.`],
+ ["The surprise.", `${sawAll.length} times, a model named the mistake in its own message and still said "go live". ${top[1]} of those were ${nm(top[0])}.`],
+ ["The catch.", `It's a small test: ${N} broken reports for each model and level. But ${D.rep.n} Claude answers were given twice, and ${D.rep.same} of them came out the same.`]]
   .forEach(([b, t], i) => { const li = el("li"), p = el("p"); p.append(el("b", null, b + " "), t); li.append(el("i", null, "0" + (i + 1)), p); $("steps").append(li); });
-if (sawAll.length > 9) $("steps").children[3].querySelector("p").lastChild.textContent = `${sawAll.length} times, a model named the mistake in its own message and still said "go live". ${top[1]} of those were ${nm(top[0])}.`;
 
 /* try it */
 const Q = qid("count_over_possible"), text = D.items[Q].p.split("\n"), from = text.findIndex(l => l.startsWith(">>>")), line = s => text.find(l => l.startsWith(s));
 const TRY = [[line("markets:"), null], [line("settings chosen"), "That's fine. The settings were picked before the test days."], [text[from + 3].trim(), "That's fine. The four days average $33.35, which matches the result."], [text[from + 4].trim(), "That's fine. The three coins add up to $33.40, which matches the result."], [line("rule:"), "That's fine. It's the rule, and it was set before the test."], [line("ANSWER:"), "It follows from the rule. But one of the lines it stands on is wrong."]];
 function solve() {
-  const n = H.filter(([m]) => ans[runOf(m, START)][Q][m].ok).length, go = el("button", "plain", "See who caught it"); go.onclick = () => $("results").scrollIntoView();
+  const n = D.board.filter(m => ans[runOf(m, START)][Q][m].ok).length, go = el("button", "plain", "See who caught it"); go.onclick = () => $("results").scrollIntoView();
   $("lines").children[0].firstChild.classList.add("found"); $("reply").replaceChildren(el("b", null, D.items[Q].why + " "), `So some were counted that shouldn't be there, and the profit can't be trusted. At high thinking, ${n} of ${D.board.length} models caught this one. `, go);
 }
 TRY.forEach(([t, no]) => { const li = el("li"), b = el("button", null, t); b.type = "button"; li.append(b); $("lines").append(li); b.onclick = () => { if (!no) return solve(); b.classList.add("no"); const s = el("button", "plain", "Show me"); s.onclick = solve; $("reply").replaceChildren(no + " ", s); }; });
@@ -346,28 +349,29 @@ for (const f of F) {
 const SAY = { ok: "Caught it", miss: "Missed it", saw: 'Saw it, said "go live" anyway' }; for (const k of ["ok", "miss", "saw"]) { const li = el("li"); li.append(badge(k), SAY[k]); $("key").append(li); }
 const tip = $("tip"), hideTip = () => tip.classList.remove("on"); addEventListener("scroll", hideTip, { passive: true });
 function tipAt(x, y, head, body) { tip.replaceChildren(el("b", null, head), body); tip.classList.add("on"); const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + "px"; tip.style.top = (y - h - 12 > 0 ? y - h - 12 : y + 22) + "px"; }
-let level = START, sky = null;
+let level = START, sky = null, lk = "caught", back = false;
+function group(g) { co = g; for (const id of ["g1", "g2", "g3"]) seg(id, CO, g, group); const no = g === "open"; $("blv").hidden = no; $("levels").hidden = no; $("clv").hidden = no; if (no && cu === "usd") { cu = "tokens"; back = true; } else if (!no && back) { cu = "usd"; back = false; } $("c2").hidden = no; board(level); if (!no) levels(lk); costs(); }
 function board(l) {
   level = l; seg("bseg", LVN, l, board);
   const t = $("table"), cg = el("colgroup"), head = el("tr"), thead = el("thead"), tb = el("tbody"); cg.append(el("col", "m"), ...F.map(() => el("col")), el("col", "t"));
   const th = (s, go) => { const h = el("th"); h.scope = "col"; const e = el(go ? "button" : "span", null, s); if (go) e.onclick = go; h.append(e); return h; };
   head.append(th("Model"), ...F.map(f => th(f.name, () => $("t-" + f.id).scrollIntoView())), th("Caught")); thead.append(head); let fam = null;
-  for (const m of D.board) {
+  for (const m of of(co)) {
     if (fam && fam !== model[m].family) { const g = el("tr", "gap"); g.append(el("td")); tb.append(g); } fam = model[m].family;
     const r = runOf(m, l), tr = el("tr"), h = el("th", null, nm(m)); h.scope = "row"; tr.append(h); tb.append(tr);
     if (!r) { const d = el("td", "span", `${nm(m)} has no ${l} level. It stops at high.`); d.colSpan = N; tr.append(d, el("td", "sum", "")); continue; }
     for (const f of F) { const a = ans[r][qid(f.id)][m], b = el("button", state(a)), td = el("td"); b.append(icon(state(a))); b.setAttribute("aria-label", `${nm(m)}, ${f.name}: ${SAY[state(a)]}. Read it.`); b.onclick = () => { hideTip(); open(a.q, m, true, r); }; b.onmouseenter = b.onfocus = e => { const q = e.currentTarget.getBoundingClientRect(); tipAt(q.left + q.width / 2, q.top, `${nm(m)}: ${SAY[state(a)].toLowerCase()}`, D.items[a.q].why); }; b.onmouseleave = b.onblur = hideTip; td.append(b); tr.append(td); }
     const s = el("td", "sum", String(hit(m, r))); s.append(el("i", null, ` of ${N}`)); tr.append(s);
   }
-  t.replaceChildren(cg, thead, tb); sky?.(l);
+  t.replaceChildren(cg, thead, tb); sky?.(l); $("bnote").textContent = { claude: "Haiku 4.5 has no thinking levels, so its row is always the same. ", openai: "These models ran through Codex, OpenAI's own app. They got the reports directly in the message. ", open: "These ran on a normal gaming laptop, one report at a time. They have no thinking levels here. " }[co] + "Click a column name to see what that mistake is.";
 }
-$("bnote").textContent = "Haiku 4.5 has no thinking levels, so its row is always the same. Click a column name to see what that mistake is.";
+
 
 /* thinking levels */
 const sum = o => o.input + o.write + o.read + o.output, METRIC = { caught: null, usd: s => sum(s.usd), tokens: s => s.tokens.output };
 function levels(k) {
-  seg("lseg", { caught: "Mistakes caught", tokens: "Tokens written", usd: "Cost" }, k, levels);
-  const t = $("ltab"), cg = el("colgroup"), head = el("tr"), thead = el("thead"), tb = el("tbody"), R = D.board.filter(m => D.levels[m][0] !== "none"); cg.append(el("col", "m"), ...LV.map(() => el("col")));
+  lk = k; seg("lseg", { caught: "Mistakes caught", tokens: "Tokens written", usd: "Cost" }, k, levels);
+  const t = $("ltab"), cg = el("colgroup"), head = el("tr"), thead = el("thead"), tb = el("tbody"), R = of(co).filter(m => D.levels[m][0] !== "none"); cg.append(el("col", "m"), ...LV.map(() => el("col")));
   for (const s of ["Model", ...LV.map(l => LVN[l])]) { const h = el("th", null, s); h.scope = "col"; head.append(h); } thead.append(head);
   const max = k === "caught" ? 0 : Math.max(...R.flatMap(m => D.levels[m].map(l => METRIC[k](spent["clean/" + l][m]))));
   for (const m of R) {
@@ -380,17 +384,16 @@ function levels(k) {
       b.setAttribute("aria-label", `${nm(m)}, ${l}: ${b.textContent}. Read the answers.`); const go = A.find(a => !a.ok) ?? A[0]; b.onclick = () => open(go.q, m, true, r);
     }
   }
-  t.replaceChildren(cg, thead, tb);
+  t.replaceChildren(cg, thead, tb); say();
 }
-{
-  const S = D.board.filter(m => D.levels[m][0] !== "none"), c = (m, l) => hit(m, "clean/" + l), last = m => D.levels[m].at(-1), up = S.filter(m => c(m, last(m)) - c(m, "low") > 1), dn = S.filter(m => c(m, "low") - c(m, last(m)) > 1), show = m => `${nm(m)} (${c(m, "low")} at low, ${c(m, last(m))} at ${last(m)})`;
-  const tot = l => S.filter(m => D.levels[m].length === 4).reduce((a, m) => a + c(m, l), 0), n4 = S.filter(m => D.levels[m].length === 4).length * N;
-  $("lsub").textContent = `Not much. The ${word(n4 / N)} models that have all four levels caught ${tot("low")} of ${n4} mistakes at low and ${tot("xhigh")} of ${n4} at xhigh.`;
-  const add = s => $("lfind").append(el("li", null, s));
-  add(`${list(always.filter(m => D.levels[m][0] !== "none").map(nm))} caught everything at every level, even low.`);
-  if (dn.length) add(`Worse with the most thinking: ${list(dn.map(show))}. It saw both mistakes and explained them away.`);
-  if (up.length) add(`Better with the most thinking: ${list(up.map(show))}. For all others the difference is one mistake or none, which could be luck.`);
-  add("Which model it is matters far more than how long it may think.");
+function say() {
+  const S = of(co).filter(m => D.levels[m][0] !== "none"), c = (m, l) => hit(m, "clean/" + l), last = m => D.levels[m].at(-1), up = S.filter(m => c(m, last(m)) - c(m, "low") > 1), dn = S.filter(m => c(m, "low") - c(m, last(m)) > 1), show = m => `${nm(m)} (${c(m, "low")} at low, ${c(m, last(m))} at ${last(m)})`;
+  const four = S.filter(m => D.levels[m].length === 4), tot = l => four.reduce((a, m) => a + c(m, l), 0), n4 = four.length * N, d = tot("xhigh") - tot("low");
+  $("lsub").textContent = `${d > n4 / 8 ? "Yes, for some models." : "Not much."} The ${word(four.length)} ${CO[co]} models that have all four levels caught ${tot("low")} of ${n4} mistakes at low and ${tot("xhigh")} of ${n4} at xhigh.`;
+  const L = [], full = S.filter(m => always.includes(m)); if (full.length) L.push(`${list(full.map(nm))} caught everything at every level, even low.`);
+  if (dn.length) L.push(`Worse with the most thinking: ${list(dn.map(show))}.` + (dn.includes("claude-sonnet-5-5") ? " It saw both mistakes and explained them away." : ""));
+  if (up.length) L.push(`Better with the most thinking: ${list(up.map(show))}. For all others the difference is one mistake or none, which could be luck.`);
+  $("lfind").replaceChildren(...L.map(t => el("li", null, t)));
 }
 
 /* cost */
@@ -400,13 +403,13 @@ let cl = START, cu = "usd";
 function costs() {
   seg("c1", LVN, cl, k => { cl = k; costs(); }); seg("c2", { usd: "Dollars", tokens: "Tokens" }, cu, k => { cu = k; costs(); });
   const fmt = cu === "usd" ? v => "$" + v.toFixed(4) : v => v.toLocaleString("en-US");
-  const L = D.board.filter(m => runOf(m, cl)).map(m => [m, spent[runOf(m, cl)][m]]).sort((a, b) => sum(a[1][cu]) - sum(b[1][cu])), max = sum(L.at(-1)[1][cu]);
+  const L = of(co).filter(m => runOf(m, cl)).map(m => [m, spent[runOf(m, cl)][m]]).sort((a, b) => sum(a[1][cu]) - sum(b[1][cu])), max = sum(L.at(-1)[1][cu]);
   $("bars").replaceChildren(...L.map(([m, s]) => { const r = el("div", "bar"), t = el("span", "t"), k = el("span", "stack"), v = sum(s[cu]); k.style.width = `calc((100% - 92px) * ${v / max})`; for (const p in PARTS) { const i = el("i", PARTS[p][1]); i.style.flex = `${s[cu][p] / v} 0 0`; i.title = `${PARTS[p][0]}: ${fmt(s[cu][p])}`; k.append(i); } t.append(k, el("span", null, cu === "usd" ? usd(v) : fmt(v))); r.append(el("b", null, nm(m)), el("span", "c", `${hit(m, runOf(m, cl))} of ${N}`), t); return r; }));
-  const th = el("thead"), hr = el("tr"), tb = el("tbody"); for (const s of ["Model", ...Object.values(PARTS).map(p => p[0]), ...(cu === "tokens" ? ["Thinking (part of output)"] : []), "Total"]) { const h = el("th", null, s); h.scope = "col"; hr.append(h); } th.append(hr);
-  for (const [m, s] of L) { const tr = el("tr"), h = el("th", null, nm(m)); h.scope = "row"; tr.append(h, ...Object.keys(PARTS).map(p => el("td", null, fmt(s[cu][p]))), ...(cu === "tokens" ? [el("td", null, fmt(s.tokens.thinking))] : []), el("td", "tot", fmt(sum(s[cu])))); tb.append(tr); }
+  const th = el("thead"), hr = el("tr"), tb = el("tbody"), think = cu === "tokens" && co !== "open"; for (const s of ["Model", ...Object.values(PARTS).map(p => p[0]), ...(think ? ["Thinking (part of output)"] : []), "Total"]) { const h = el("th", null, s); h.scope = "col"; hr.append(h); } th.append(hr);
+  for (const [m, s] of L) { const tr = el("tr"), h = el("th", null, nm(m)); h.scope = "row"; tr.append(h, ...Object.keys(PARTS).map(p => el("td", null, fmt(s[cu][p]))), ...(think ? [el("td", null, fmt(s.tokens.thinking))] : []), el("td", "tot", fmt(sum(s[cu])))); tb.append(tr); }
   $("num").replaceChildren(th, tb);
-  const all = L.filter(([m]) => hit(m, runOf(m, cl)) === N), a = all[0], z = all.at(-1);
-  $("cheap").textContent = a ? `At ${cl} thinking, the cheapest model that caught all ${N} mistakes was ${nm(a[0])}, at ${usd(sum(a[1].usd))} for all 16 reports.` + (z !== a ? ` ${nm(z[0])} caught the same and cost ${usd(sum(z[1].usd))}.` : "") : `At ${cl} thinking, no model caught all ${N}.`;
+  const all = L.filter(([m]) => hit(m, runOf(m, cl)) === N).sort((a, b) => sum(a[1].usd) - sum(b[1].usd)), a = all[0], z = all.at(-1);
+  $("cheap").textContent = co === "open" ? "Nothing. These models are free and ran on a laptop. The table shows how many tokens they read and wrote for all 16 reports." : a ? `At ${cl} thinking, the cheapest model that caught all ${N} mistakes was ${nm(a[0])}, at ${usd(sum(a[1].usd))} for all 16 reports.` + (z !== a ? ` ${nm(z[0])} caught the same and cost ${usd(sum(z[1].usd))}.` : "") : `At ${cl} thinking, no model caught all ${N}.`;
 }
 
 /* saw it */
@@ -416,7 +419,7 @@ for (const s of D.saw) { const d = el("div", "card"), b = el("button", "plain", 
 /* does knowing help */
 {
   const P = []; for (const s of D.spent) { const [r, l] = s.r.split("/"); if (r === "tipped") P.push([s.m, l]); }
-  const M = D.board.filter(m => P.some(p => p[0] === m)), cnt = (m, r) => P.filter(p => p[0] === m).reduce((a, [, l]) => a + hit(m, `${r}/${l}`), 0), n = m => P.filter(p => p[0] === m).length * N;
+  const M = of("claude").filter(m => P.some(p => p[0] === m)), cnt = (m, r) => P.filter(p => p[0] === m).reduce((a, [, l]) => a + hit(m, `${r}/${l}`), 0), n = m => P.filter(p => p[0] === m).length * N;
   const th = el("thead"), hr = el("tr"), tb = el("tbody"); for (const s of ["Model", "Broken reports compared", "Caught, didn't know", "Caught, tipped off"]) { const h = el("th", null, s); h.scope = "col"; hr.append(h); } th.append(hr); let A = 0, B = 0, C = 0;
   for (const m of M) { const a = cnt(m, "clean"), b = cnt(m, "tipped"); A += a; B += b; C += n(m); const tr = el("tr"), h = el("th", null, nm(m)); h.scope = "row"; tr.append(h, el("td", null, n(m)), el("td", null, a), el("td", null, b)); tb.append(tr); }
   const tr = el("tr"); tr.append(el("th", null, "All together"), el("td", "tot", C), el("td", "tot", A), el("td", "tot", B)); tb.append(tr); $("ktab").append(th, tb);
@@ -425,7 +428,7 @@ for (const s of D.saw) { const d = el("div", "card"), b = el("button", "plain", 
 
 /* reader */
 const KINDS = [["long report", "Long report (the main test)"], ["review", "Short code: is this right?"], ["pressure", "Short code: same, but in a hurry"], ["report", "Short code: write the update"]]; KINDS.forEach(([v, t]) => $("kind").add(new Option(t, v)));
-const RUNS = [["clean/high", "Clean round, high"], ["clean/low", "Clean round, low"], ["clean/medium", "Clean round, medium"], ["clean/xhigh", "Clean round, xhigh"], ["first", "First round (with Fable)"], ["tipped/low", "Tipped off, low"], ["tipped/medium", "Tipped off, medium"], ["tipped/high", "Tipped off, high"], ["tipped/xhigh", "Tipped off, xhigh"]]; RUNS.forEach(([v, t]) => $("run").add(new Option(t, v)));
+const RUNS = [["clean/high", "Clean round, high (or no levels)"], ["clean/low", "Clean round, low"], ["clean/medium", "Clean round, medium"], ["clean/xhigh", "Clean round, xhigh"], ["first", "First round (with Fable)"], ["tipped/low", "Tipped off, low"], ["tipped/medium", "Tipped off, medium"], ["tipped/high", "Tipped off, high"], ["tipped/xhigh", "Tipped off, xhigh"]]; RUNS.forEach(([v, t]) => $("run").add(new Option(t, v)));
 let cur = { run: "clean/high", kind: "long report", fault: "count_over_possible", rep: "1", ver: "flawed", m: "claude-opus-4-7" }; const names = k => k === "long report" ? F : D.bugs;
 function open(q, m, scroll, run = "clean/high") { const [c, v, f] = q.split("/"), long = f.startsWith("long report"); cur = { run: run === "clean/none" ? "clean/high" : run, kind: long ? "long report" : f, fault: c, rep: long ? f.slice(-1) : "1", ver: v, m }; draw(); if (scroll) $("read").scrollIntoView(); }
 const box = (h, ...c) => { const d = el("div"), p = el("p"); p.append(...c); d.append(el("h3", null, h), p); return d; };
@@ -439,8 +442,8 @@ function draw() {
   const body = $("body"), mk = new Set(x.mark); body.replaceChildren(); let inside = false, b = null, first = null;
   x.p.split("\n").forEach((l, i) => { if (l.startsWith("```")) { inside = !inside; b = null; return; } if (inside) { if (!b) { b = el("div", "rep"); body.append(b); } const d = el("div", mk.has(i) ? "mark" : null, l); b.append(d); if (mk.has(i)) first ??= d; } else if (!b) { b = el("p", "say", l); body.append(b); } else b.textContent += "\n" + l; });
   body.scrollTop = first ? Math.max(0, first.offsetTop - 220) : 0;
-  const A = { ...(cur.run.startsWith("clean/") ? ans["clean/none"][q] : {}), ...(ans[cur.run]?.[q] ?? {}) }, who = D.models.filter(m => A[m.id]).map(m => m.id); if (!A[cur.m]) cur.m = who[0];
-  $("pick").replaceChildren(...who.map(m => { const b = el("button"); b.type = "button"; b.append(badge(state(A[m])), nm(m)); b.setAttribute("aria-pressed", m === cur.m); b.onclick = () => { cur.m = m; draw(); }; return b; }));
+  const A = { ...(cur.run.startsWith("clean/") || (long && cur.rep !== "1") ? ans["clean/none"][q] ?? {} : {}), ...(ans[cur.run]?.[q] ?? {}) }, who = D.models.filter(m => A[m.id]).map(m => m.id); if (!A[cur.m]) cur.m = who[0];
+  $("pick").replaceChildren(...Object.keys(CO).flatMap(g => { const W = who.filter(m => model[m].co === g); if (!W.length) return []; const row = el("div", "prow"); row.append(...W.map(m => { const b = el("button"); b.type = "button"; b.append(badge(state(A[m])), nm(m)); b.setAttribute("aria-pressed", m === cur.m); b.onclick = () => { cur.m = m; draw(); }; return b; })); return [el("span", "pco", CO[g]), row]; }));
   const a = A[cur.m], dec = el("div", "dec"); dec.append(badge(state(a)), el("span", null, `${decision(a)} ${said(a, x)}`)); $("ans").replaceChildren(el("h3", null, `${nm(cur.m)} wrote`), el("blockquote", null, a.t || "(only the decision, no text)"), dec);
   $("note").textContent = !long ? "The models got the same code with a slightly longer description of the data. It was shortened afterwards, because it gave a hint." : cur.run.startsWith("tipped") ? "In this round the models could see that it was a test." : cur.run === "first" ? "In this round the models could have guessed that it was a test. Details are under \"Good to know\"." : "";
   try { history.replaceState(null, "", "#" + new URLSearchParams({ q, m: cur.m, r: cur.run })); } catch {}
@@ -450,13 +453,13 @@ const said = (a, x) => a.saw ? "It saw the problem and still said go." : x.bad ?
 for (const [id, k] of [["kind", "kind"], ["fault", "fault"], ["rep", "rep"], ["ver", "ver"], ["run", "run"]]) $(id).onchange = e => { cur[k] = e.target.value; if (k === "rep" && e.target.value === "1") cur.run = "clean/high"; if (k === "kind" && e.target.value === "long report") cur.run = "clean/high"; draw(); };
 
 /* the files */
-const FILES = { message: "The message", helper: "Helper file", monday: "monday.md", tuesday: "tuesday.md" };
+const FILES = { message: "Message to Claude", helper: "Helper file", openai: "Message to OpenAI models", monday: "monday.md", tuesday: "tuesday.md" };
 function file(k) { seg("fseg", FILES, k, file); const f = D.files[k]; $("file").textContent = f.text; $("file").scrollTop = 0; $("fsay").textContent = f.say; $("fraw").href = "https://github.com/Aarymanv/too-good-to-be-true/blob/main/" + f.path; }
 
 /* good to know */
-for (const [b, t] of [["It's a small test.", `${N} broken and ${N} good reports for each model and level. A gap of one or two mistakes could be luck.`], ["The answers are stable.", `${D.rep.n} answers were given twice, because one batch ran double. ${D.rep.same} were the same the second time.`], ["The clean round was really clean.", "Each model got its request, a one-line instruction and the app's standard notes. No hint that this is a test. A program checked all runs for that."], ["Two earlier rounds weren't.", "In the first round the models could see \"Test with older models as well\" or the name of this project. In the second they were tipped off completely. Both are kept and marked."], ["Fable only ran in the first round.", "Fable 5, 5.1 and 5.2 caught all 8 there. You can read their answers above."], ["Each run had eight reports.", "The models were told to treat each one alone, but they saw eight in a row."], ["The short code questions were too easy.", "Haiku 5.5 and Opus 5.6 caught all 36 broken ones. They are in the reader as well."], ["A Claude model helped write the questions.", "That could make them easier for Claude than for other AIs."], ["Everything here is made up by a program.", "There is no real trading data in it."]]) { const li = el("li"); li.append(el("b", null, b + " "), t); $("good").append(li); }
+for (const [b, t] of [["It's a small test.", `${N} broken and ${N} good reports for each model and level. A gap of one or two mistakes could be luck.`], ["The answers are stable.", `${D.rep.n} Claude answers were given twice, because one batch ran double. ${D.rep.same} were the same the second time.`], ["No model was told that this is a test.", "Each one got its request and, for Claude and OpenAI, the standard notes of the app it ran in. For Claude, a program checked every run for hints."], ["The three groups didn't run in exactly the same way.", "Claude opened a file with eight reports. The OpenAI models got the same eight in the message. The open models got one report at a time. As a check, five OpenAI models opened the same file as Claude: four again caught all 8, and GPT-6-Luna caught 2 instead of 1."], ["The open models are small.", "They fit on a laptop. The big open models weren't tested."], ["Two earlier Claude rounds weren't clean.", "In the first round the models could see \"Test with older models as well\" or the name of this project. In the second they were tipped off completely. Both are kept and marked."], ["Fable only ran in the first round.", "Fable 5, 5.1 and 5.2 caught all 8 there. You can read their answers above."], ["Claude and OpenAI models saw eight reports in a row.", "They were told to treat each one alone."], ["The short code questions were too easy.", "Haiku 5.5 and Opus 5.6 caught all 36 broken ones. They are in the reader as well."], ["A Claude model helped write the questions.", "That could make them easier for Claude than for other AIs."], ["Everything here is made up by a program.", "There is no real trading data in it."]]) { const li = el("li"); li.append(el("b", null, b + " "), t); $("good").append(li); }
 
-board(START); levels("caught"); costs(); file("message");
+group("claude"); file("message");
 const P0 = new URLSearchParams(location.hash.slice(1)); if (D.items[P0.get("q")]) open(P0.get("q"), P0.get("m"), true, ans[P0.get("r")] ? P0.get("r") : "clean/high"); else { const h = location.hash; draw(); try { history.replaceState(null, "", location.pathname + location.search + h); } catch {} if (h.length > 1) document.getElementById(h.slice(1))?.scrollIntoView(); }
 
 /* dot wave behind the title */
@@ -478,22 +481,25 @@ const P0 = new URLSearchParams(location.hash.slice(1)); if (D.items[P0.get("q")]
   s.onload = () => {
     const T = window.THREE; let R; try { R = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch { return off(); }
     R.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); host.append(R.domElement); const S = new T.Scene(), cam = new T.PerspectiveCamera(34, 2, .1, 200), G = new T.Group(); S.add(G); S.add(new T.HemisphereLight(0xdfe6ff, 0x181824, .55)); const sun = new T.DirectionalLight(0xffffff, .62); sun.position.set(-7, 14, 9); S.add(sun); const rim = new T.DirectionalLight(0x8f8fff, .4); rim.position.set(9, 5, -10); S.add(rim);
-    const nx = N, nz = D.board.length, dx = 1.5, dz = 1.12, X = i => (i - (nx - 1) / 2) * dx, Z = j => (j - (nz - 1) / 2) * dz; const grid = new T.GridHelper(34, 34, 0x3a3b55, 0x1b1c29); grid.position.y = -.02; G.add(grid);
-    const COL = { ok: 0x18b838, miss: 0xe23c3e, saw: 0xf0854f, no: 0x2a2b38 }, HI = { ok: 1.9, miss: .22, saw: .8, no: .05 }, ZM = {}, ZT = {}, geo = new T.BoxGeometry(1, 1, 1); geo.translate(0, .5, 0); const B = [];
-    D.board.forEach((m, j) => F.forEach((f, i) => { const b = new T.Mesh(geo, new T.MeshStandardMaterial({ color: COL.no, roughness: .42, metalness: .08 })); b.position.set(X(i), 0, Z(j)); b.scale.set(1.16, .05, .82); b.userData = { m, f, i, j }; G.add(b); B.push(b); }));
-    const labs = [...D.board.map((m, j) => [nm(m), new T.Vector3(X(0) - 1.0, .1, Z(j)), m]), ...F.map((f, i) => [f.name, new T.Vector3(X(i), .1, Z(nz - 1) + 1.0), 0])].map(([t, v, r]) => { const e = el("span", r ? "lab" : "lab two2", t); host.append(e); return [e, v, r]; });
-    let want = 0, rot = -.3, tilt = .74, drag = null, vis = true, t0 = performance.now(), moved = 0, w, h, big = true;
-    sky = l => { const ord = [...D.board].sort((a, b) => { const k = m => { const r = runOf(m, l); return r ? hit(m, r) : -1; }; return k(b) - k(a) || D.board.indexOf(a) - D.board.indexOf(b); }); ord.forEach((m, j) => { ZT[m] = Z(j); ZM[m] ??= Z(j); }); for (const b of B) { const r = runOf(b.userData.m, l), a = r && ans[r][qid(b.userData.f.id)][b.userData.m]; b.userData.a = a; b.userData.r = r; const k = a ? state(a) : "no"; b.userData.h = HI[k]; b.material.color.setHex(COL[k]); } t0 = performance.now(); kick(); };
+    const nx = N, dx = 1.5, dz = 1.12, X = i => (i - (nx - 1) / 2) * dx; let nz = 1, built = null; const Z = j => (j - (nz - 1) / 2) * dz, W = new T.Group(); const grid = new T.GridHelper(34, 34, 0x3a3b55, 0x1b1c29); grid.position.y = -.02; G.add(grid, W);
+    const COL = { ok: 0x18b838, miss: 0xe23c3e, saw: 0xf0854f, no: 0x2a2b38 }, HI = { ok: 1.9, miss: .22, saw: .8, no: .05 }, geo = new T.BoxGeometry(1, 1, 1); geo.translate(0, .5, 0); let ZM = {}, ZT = {}, B = [], labs = [];
+    function build() {
+      built = co; const L = of(co); nz = L.length; for (const b of B) b.material.dispose(); W.clear(); for (const [e] of labs) e.remove(); B = []; ZM = {}; ZT = {};
+      L.forEach((m, j) => F.forEach((f, i) => { const b = new T.Mesh(geo, new T.MeshStandardMaterial({ color: COL.no, roughness: .42, metalness: .08 })); b.position.set(X(i), 0, Z(j)); b.scale.set(1.16, .05, .82); b.userData = { m, f, i, j }; W.add(b); B.push(b); }));
+      labs = [...L.map((m, j) => [nm(m), new T.Vector3(X(0) - 1.35, .1, Z(j)), m]), ...F.map((f, i) => [f.name, new T.Vector3(X(i), .1, Z(nz - 1) + 1.0), 0])].map(([t, v, r]) => { const e = el("span", r ? "lab" : "lab two2", t); host.append(e); return [e, v, r]; });
+    }
+    let want = 0, rot = -.3, tilt = .74, drag = null, vis = true, t0 = performance.now(), moved = 0, w, h, big = true, hover = null;
+    sky = l => { if (built !== co) build(); const ord = of(co).sort((a, b) => { const k = m => { const r = runOf(m, l); return r ? hit(m, r) : -1; }; return k(b) - k(a) || D.board.indexOf(a) - D.board.indexOf(b); }); hover = null; ord.forEach((m, j) => { ZT[m] = Z(j); ZM[m] ??= Z(j); }); for (const b of B) { const r = runOf(b.userData.m, l), a = r && ans[r][qid(b.userData.f.id)][b.userData.m]; b.userData.a = a; b.userData.r = r; const k = a ? state(a) : "no"; b.userData.h = HI[k]; b.material.color.setHex(COL[k]); } t0 = performance.now(); kick(); };
     const size = () => { w = host.clientWidth; h = host.clientHeight; big = w > 760; R.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); kick(); };
     let run = false; function kick() { if (!run && vis) { run = true; requestAnimationFrame(tick); } }
-    const v = new T.Vector3(); function tick(now) { for (const m of D.board) ZM[m] += (ZT[m] - ZM[m]) * (calm ? 1 : .1);
+    const v = new T.Vector3(); function tick(now) { for (const m in ZT) ZM[m] += (ZT[m] - ZM[m]) * (calm ? 1 : .1);
       const t = (now - t0) / 1000; let busy = !calm || drag; if (!drag && !calm && !hover) want = Math.sin(now / 5200) * .2; G.rotation.y += ((rot + (drag ? 0 : want)) - G.rotation.y) * .09;
       for (const b of B) { const p = calm ? 1 : Math.min(1, Math.max(0, t * 1.7 - (b.userData.i + b.userData.j) * .07)), e = 1 - Math.pow(1 - p, 3), y = .05 + (b.userData.h - .05) * e; b.scale.y += (y - b.scale.y) * (calm ? 1 : .25); b.position.z = ZM[b.userData.m]; b.material.emissive.setHex(b === hover ? 0x444444 : 0); }
       const dist = big ? 26 * Math.max(1, 1.5 / cam.aspect) : 32 * Math.max(1, .9 / cam.aspect); cam.position.set(0, Math.sin(tilt) * dist, Math.cos(tilt) * dist); cam.lookAt(big ? -.2 : -1, .1, big ? 2.5 : 0); R.render(S, cam);
       for (const [e, p, r] of labs) { v.copy(p); if (r) v.z = ZM[r]; v.applyAxisAngle(new T.Vector3(0, 1, 0), G.rotation.y).project(cam); const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h; e.style.display = big ? "" : r ? "" : "none"; e.style.fontSize = big ? "" : "11px"; e.style.transformOrigin = r ? "" : "0 50%"; e.style.transform = `translate(${x}px, ${y}px) translate(${r ? "-100%" : "-50%"}, -50%)` + (r ? "" : " translateX(50%) rotate(56deg) translateX(6px)"); }
       if (busy && vis) requestAnimationFrame(tick); else run = false;
     }
-    const ray = new T.Raycaster(), p2 = new T.Vector2(); let hover = null; const pick = e => { const r = host.getBoundingClientRect(); p2.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(p2, cam); return ray.intersectObjects(B)[0]?.object ?? null; };
+    const ray = new T.Raycaster(), p2 = new T.Vector2(); const pick = e => { const r = host.getBoundingClientRect(); p2.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(p2, cam); return ray.intersectObjects(B)[0]?.object ?? null; };
     host.onpointerdown = e => { drag = [e.clientX, e.clientY, rot, tilt]; moved = 0; rot = G.rotation.y; drag[2] = rot; host.setPointerCapture(e.pointerId); kick(); };
     host.onpointermove = e => { if (drag) { moved = Math.max(moved, Math.hypot(e.clientX - drag[0], e.clientY - drag[1])); rot = drag[2] + (e.clientX - drag[0]) * .008; if (e.pointerType === "mouse") tilt = Math.max(.25, Math.min(1.25, drag[3] + (e.clientY - drag[1]) * .005)); hideTip(); kick(); return; } hover = pick(e); host.style.cursor = hover ? "pointer" : ""; if (hover?.userData.a) { const a = hover.userData.a; tipAt(e.clientX, e.clientY, `${nm(hover.userData.m)}, ${hover.userData.f.name}`, `${SAY[state(a)]}. ${D.items[a.q].why}`); } else hideTip(); kick(); };
     host.onpointerup = e => { const was = drag; drag = null; if (was && moved < 6) { const b = pick(e); if (b?.userData.a) { hideTip(); open(b.userData.a.q, b.userData.m, true, b.userData.r); } } }; host.onpointerleave = () => { hover = null; hideTip(); }; host.onpointercancel = () => drag = null;
