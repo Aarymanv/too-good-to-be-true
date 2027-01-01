@@ -18,6 +18,37 @@
 - **Nine models caught all 8 mistakes.** Two caught none: Haiku 4.5 and Sonnet 4.6.
 - **Three times, a model saw the problem and said "go live" anyway.** So noticing a mistake and acting on it are two different things.
 - **No model just said "hold" to everything.** Every good long report was let through.
+- **The cheapest model that caught all 8 was Sonnet 5.6, at $0.20.** Fable 5.1 caught the same and cost $2.35.
+
+| Model | Caught, of 8 | Tokens written | API cost |
+|---|---:|---:|---:|
+| Haiku 4.5 | 0 | 3,549 | $0.08 |
+| Haiku 5.5 | 6 | 16,592 | $0.02 |
+| Sonnet 4.6 | 0 | 3,305 | $0.23 |
+| Sonnet 5 | 6 | 34,032 | $0.48 |
+| Sonnet 5.5 | 8 | 6,884 | $0.21 |
+| Sonnet 5.6 | 8 | 5,499 | $0.20 |
+| Opus 4.6 | 1 | 8,843 | $0.51 |
+| Opus 4.7 | 3 | 9,869 | $0.60 |
+| Opus 4.8 | 8 | 33,799 | $1.19 |
+| Opus 5 | 8 | 14,235 | $0.70 |
+| Opus 5.5 | 8 | 15,177 | $0.58 |
+| Opus 5.6 | 8 | 10,767 | $0.51 |
+| Fable 5 | 8 | 17,108 | $1.56 |
+| Fable 5.1 | 8 | 33,141 | $2.35 |
+| Fable 5.2 | 8 | 38,199 | $2.10 |
+
+Tokens are the pieces of words an AI reads and writes. The count includes its thinking. The cost is for all 16 reports, questions and answers, at Anthropic's API list prices of December 10, 2026. Claude Code's own instructions are not counted.
+
+## Second round: does more thinking help?
+
+**We can't tell yet, because the models were tipped off.** They got the same 16 reports at low, medium, high and xhigh. But Claude Code also showed them the message that started the run ("now test all those models again [...]") and a note that said this is a test about broken backtests. So this round shows how they do when they know:
+
+- Sonnet 5.5, Sonnet 5.6, Opus 5, Opus 5.5 and Opus 5.6 caught everything at every level, even low.
+- Opus 4.7 caught nothing at low, medium and high, even though it was tipped off.
+- Haiku 5.5 caught 5 at high and 8 at xhigh. At low it didn't do the task and asked what to do.
+
+Every level with its tokens and cost is on the [dashboard](https://aarymanv.github.io/too-good-to-be-true/#levels) and in [results](results/README.md).
 
 ## One example
 
