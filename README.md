@@ -14,7 +14,7 @@ Find a mistake yourself, spin the results in 3D, and read every report, every an
 
 - **OpenAI did best here.** Seven of its nine models caught all 8 mistakes at every thinking level. Only the two small Luna models failed.
 - **The newest Claude models do just as well.** Sonnet 5.6, Opus 5.5 and Opus 5.6 also caught all 8 at every level. Older Claude models are much weaker, and Haiku 4.5 caught none.
-- **Small open models caught nothing.** 5 models that run on a laptop said "go live" to every broken report.
+- **Small open models caught nothing.** 5 models that run on a laptop didn't stop a single broken report.
 - **Seeing a mistake is not the same as stopping it.** 18 times, a Claude model named the mistake in its own message and still said "go live". 12 of those were Opus 4.7. No OpenAI model did that: when Luna missed a mistake, it never mentioned it.
 - **More thinking didn't help much.** The model matters far more than the level.
 - **No model just said "hold" to everything.** Every good report was let through.
