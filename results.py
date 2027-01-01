@@ -1,14 +1,31 @@
-"""Prints the results tables from the saved answers in results/. Every answer is graded again from its text."""
+"""Prints the results tables. Every saved answer is graded again from its text first."""
 import json
 import re
 from pathlib import Path
 
 from prompt import ALL, grade, load, summary
 
+RESULTS = Path(__file__).with_name("results")
 ITEMS = {r["id"]: r for r in load()}
-# how long Claude Code let each version think (read from the run logs); it was not the same for all
-THINKING = {"claude-haiku-4-5": "not set", "claude-haiku-5-5": "medium", "claude-sonnet-4-6": "high", "claude-sonnet-5": "xhigh",
-            "claude-sonnet-5-5": "medium", "claude-sonnet-5-6": "medium", "claude-opus-4-6": "high"}
+LEVELS = [None, "low", "medium", "high", "xhigh"]
+PARTS = ("input", "write", "read", "output")
+
+
+def rows(*names):
+    out = []
+    for n in names:
+        for r in map(json.loads, (RESULTS / n).read_text(encoding="utf-8").splitlines()):
+            g = grade(ITEMS[r["id"]], r["text"])
+            assert (g["answer"], g["right"]) == (r["answer"], r["right"]), r["id"]
+            out.append({**r, **g})
+    return out
+
+
+clean = rows("clean/answers.jsonl")  # 12 models at every thinking level, in an empty session
+first = rows("claude_first_look.jsonl", "claude_versions.jsonl")  # one level each, could guess that it was a test
+tipped = rows("tipped_off/answers.jsonl")  # could see that it was a test
+repeats = [json.loads(l) for l in (RESULTS / "clean/repeats.jsonl").read_text(encoding="utf-8").splitlines()]
+spent = json.loads((RESULTS / "tokens.json").read_text(encoding="utf-8"))["runs"]
 
 
 def wilson(k, n, z=1.96):
@@ -28,68 +45,46 @@ def name(m):
     return f"{x[1].capitalize()} {x[2]}{'.' + x[3] if x[3] else ''}" if x else m
 
 
-rows = []
-for f in sorted(Path(__file__).with_name("results").glob("*.jsonl")):
-    for r in map(json.loads, f.read_text(encoding="utf-8").splitlines()):
-        g = grade(ITEMS[r["id"]], r["text"])
-        assert (g["answer"], g["right"]) == (r["answer"], r["right"]), r["id"]
-        rows.append({**r, **g})
-models = sorted({r["model"] for r in rows}, key=order)
-# dollars for a million tokens read and a million written: Anthropic's API list prices, December 10, 2026
-PRICE = {"claude-haiku-4-5": (1, 5), "claude-haiku-5-5": (.1, .5), "claude-sonnet-4-6": (3, 15), "claude-sonnet-5": (2, 10),
-         "claude-sonnet-5-5": (2, 10), "claude-sonnet-5-6": (2, 10), "claude-opus-4-6": (5, 25), "claude-opus-4-7": (5, 25),
-         "claude-opus-4-8": (5, 25), "claude-opus-5": (5, 25), "claude-opus-5-5": (4, 20), "claude-opus-5-6": (4, 20),
-         "claude-fable-5": (10, 50), "claude-fable-5-1": (10, 50), "claude-fable-5-2": (8, 40)}
-LEVELS = ["low", "medium", "high", "xhigh"]
-TOKENS = json.loads(Path(__file__).with_name("results").joinpath("tokens.json").read_text(encoding="utf-8"))
-SPENT = {(t["run"], t["model"], t["level"] if t["run"] != "first" else None): t for t in TOKENS}
+models = sorted({r["model"] for r in first + clean}, key=order)
 
 
-def cost(t):
-    """What the 16 questions and the answers would cost through the API, without Claude Code's own instructions."""
-    a, b = PRICE[t["model"]]
-    return (t["read"] * a + t["written"] * b) / 1e6
+def count(rs, label, right):
+    return sum(r["label"] == label and r["right"] == right for r in rs)
 
 
-second = []  # the same 16 reports at four thinking levels, by models that had been tipped off
-for r in map(json.loads, Path(__file__).with_name("results").joinpath("tipped_off/answers.jsonl").read_text(encoding="utf-8").splitlines()):
-    g = grade(ITEMS[r["id"]], r["text"])
-    assert (g["answer"], g["right"]) == (r["answer"], r["right"]), r["id"]
-    second.append({**r, **g})
-# the 16 reports that every version has answered
-same = [r for r in rows if r["id"].endswith("/long report 1")]
-for m in models:
-    assert sum(r["model"] == m for r in same) in (0, 16), m
-both = [m for m in models if any(r["model"] == m for r in same)]
+def round_table(rs, run):
+    """One line for each model and level: what it caught, all its tokens as the API bills them, and the price."""
+    out = ["| Model | Thinking | Caught, of 8 | 95% range | Good reports stopped, of 8 | Fresh input | Cache write | Cache read | Output | of that thinking | Cost |",
+           "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for s in sorted((s for s in spent if s["run"] == run), key=lambda s: (order(s["model"]), LEVELS.index(s["level"]))):
+        mine = [r for r in rs if r["model"] == s["model"] and r["id"].endswith("/long report 1") and (run == "first" or r["level"] == s["level"])]
+        assert len(mine) == 16, (run, s["model"], s["level"], len(mine))
+        k, t = count(mine, "flawed", True), s["tokens"]
+        out.append(f"| {name(s['model'])} | {s['level'] or 'no levels'} | {k} | {wilson(k, 8)} | {count(mine, 'sound', False)} | "
+                   + " | ".join(f"{t[p]:,}" for p in PARTS) + f" | {t['thinking']:,} | ${sum(s['usd'].values()):.2f} |")
+    return "\n".join(out)
 
 
 def tables():
-    print("| Version | Faults caught, of 8 | 95% range | Sound reports stopped, of 8 | Thinking | Tokens written | API cost |\n|---|---:|---:|---:|---|---:|---:|")
-    for m in both:
-        s = summary([r for r in same if r["model"] == m])["long report"]
-        print(f"| {name(m)} | {s['bugs_right']} | {wilson(s['bugs_right'], 8)} | {s['false_alarms']} | {THINKING.get(m, 'xhigh')} | {SPENT['first', m, None]['written']:,} | ${cost(SPENT['first', m, None]):.2f} |")
+    print(round_table(clean, "clean"))
 
-    more = [m for m in models if sum(r["model"] == m for r in rows) > 16]
+    n = len({(r["model"], r["level"]) for r in clean})
+    print(f"\n| Mistake in the report | Caught, of {n} (every model at every level) |\n|---|---:|")
+    bad = [r for r in clean if r["label"] == "flawed"]
+    for c in sorted({r["case"] for r in bad}, key=lambda c: (sum(r["right"] for r in bad if r["case"] == c), c)):
+        print(f"| {c.replace('_', ' ')} | {sum(r['right'] for r in bad if r['case'] == c)} |")
+
+    print("\n" + round_table(first, "first"))
+    print("\n" + round_table(tipped, "tipped off"))
+
     print("\n| Model | Questions | Bugs caught | 95% range | Sound twins stopped | Pairs solved |\n|---|---|---:|---:|---:|---:|")
-    for m in more:
-        mine = [r for r in rows if r["model"] == m]
-        for f, x in ((f, x) for f, x in summary(mine).items() if f in ALL):
-            n = sum(r["framing"] == f and r["label"] == "flawed" for r in mine)
-            k = sum(r["framing"] == f and r["label"] == "sound" for r in mine)
-            print(f"| {name(m)} | {f} | {x['bugs_right']} of {n} | {wilson(x['bugs_right'], n)} | {x['false_alarms']} of {k} | {x['pairs']} of {x['of']} |")
-
-    print(f"\n| Fault in the long report | Versions that caught it, of {len(both)} | Haiku 5.5 on three reports, of 3 |\n|---|---:|---:|")
-    bad = [r for r in rows if r["framing"] == "long report" and r["label"] == "flawed"]
-    count = lambda c, t: sum(r["right"] for r in t if r["case"] == c and r["label"] == "flawed")
-    small = [r for r in bad if r["model"] == "claude-haiku-5-5"]
-    for c in sorted({r["case"] for r in bad}, key=lambda c: (count(c, same), count(c, small), c)):
-        print(f"| {c.replace('_', ' ')} | {count(c, same)} | {count(c, small)} |")
-
-    print("\n| Version | Thinking | Faults caught, of 8 | Sound reports stopped, of 8 | Tokens written | API cost |\n|---|---|---:|---:|---:|---:|")
-    for m, e in ((m, e) for m in models for e in LEVELS if ("tipped off", m, e) in SPENT):
-        mine, t = [r for r in second if (r["model"], r["level"]) == (m, e)], SPENT["tipped off", m, e]
-        assert len(mine) == 16
-        print(f"| {name(m)} | {e} | {sum(r['right'] for r in mine if r['label'] == 'flawed')} | {sum(not r['right'] for r in mine if r['label'] == 'sound')} | {t['written']:,} | ${cost(t):.2f} |")
+    for m in models:
+        mine = [r for r in first if r["model"] == m]
+        if len(mine) > 16:
+            for f, x in ((f, x) for f, x in summary(mine).items() if f in ALL):
+                n = sum(r["framing"] == f and r["label"] == "flawed" for r in mine)
+                k = sum(r["framing"] == f and r["label"] == "sound" for r in mine)
+                print(f"| {name(m)} | {f} | {x['bugs_right']} of {n} | {wilson(x['bugs_right'], n)} | {x['false_alarms']} of {k} | {x['pairs']} of {x['of']} |")
 
 
 if __name__ == "__main__":
