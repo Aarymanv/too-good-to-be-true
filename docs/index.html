@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Too good to be true</title>
+<meta name="description" content="15 Claude models got reports with hidden mistakes, and nobody warned them. See which ones noticed, and read every prompt and answer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173042'/%3E%3Crect x='5' y='12' width='22' height='9' fill='%23ffe14a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --desk: #e6ecef; --raise: #f6f9fa; --ink: #152833; --ink-2: #48606d; --line: #c3ced4; --link: #0b5f8a;
+  --good: #0aac23; --bad: #dc3c3d; --saw: #f18a59; --saw-ink: #2b1206;
+  --paper: #fdfefe; --paper-ink: #152833; --paper-2: #4d626e; --paper-line: #d5dde1; --marker: #ffe14a;
+  --sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", Consolas, ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --desk: #173042; --raise: #1f3c50; --ink: #eef4f7; --ink-2: #a9bdc8; --line: #38566a; --link: #8fd0f2; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 400 18px/1.55 var(--sans); }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(44px, 7vw, 82px); line-height: .98; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; }
+h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+h3 { font-size: 20px; line-height: 1.25; font-weight: 800; }
+.sub { color: var(--ink-2); max-width: 64ch; margin-top: 10px; }
+section { padding: 72px 0 0; }
+a { color: var(--link); text-underline-offset: 3px; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.btn { background: var(--ink); color: var(--desk); border: 0; border-radius: 8px; padding: 10px 18px; font-weight: 600; }
+.plain { background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+
+/* opening */
+.open { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; padding-top: 64px; }
+.open .lede { font-size: 23px; line-height: 1.4; margin-top: 26px; max-width: 26em; }
+.open .lede + .lede { margin-top: 14px; font-weight: 800; }
+.paper { background: var(--paper); color: var(--paper-ink); box-shadow: 0 1px 0 var(--paper-line), 0 18px 40px -22px rgba(6, 24, 36, .55); }
+.try { padding: 26px 26px 22px; transform: rotate(.6deg); }
+.try p { max-width: 52ch; }
+.try .ask { font-weight: 800; font-size: 20px; margin-top: 8px; }
+.try ol { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--paper-line); }
+.try li { border-bottom: 1px solid var(--paper-line); }
+.try li button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 9px 8px; font: 400 14.5px/1.45 var(--mono); }
+.try li button:hover { background: #eaf1f4; }
+.try li button.found { background: var(--marker); }
+.try li button.no { color: var(--paper-2); }
+.try .reply { min-height: 82px; margin-top: 14px; }
+.try .reply b { font-weight: 800; }
+.try :focus-visible, .sheet :focus-visible { outline-color: #0b5f8a; }
+.try .plain { color: #0b5f8a; }
+
+/* thirty seconds */
+.quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.quick p { margin-top: 6px; }
+
+/* board */
+.scroll { overflow-x: auto; margin-top: 26px; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 18px; padding: 0; list-style: none; }
+.key li { display: flex; align-items: center; gap: 9px; }
+.ic { width: 24px; height: 24px; border-radius: 5px; display: inline-grid; place-items: center; flex: none; }
+.ic svg { width: 62%; height: 62%; }
+.ok { background: var(--good); color: #fff; } .miss { background: var(--bad); color: #fff; } .saw { background: var(--saw); color: var(--saw-ink); }
+table.board { border-collapse: separate; border-spacing: 3px; width: 100%; table-layout: fixed; }
+.board col.m { width: 128px; } .board col.t { width: 92px; }
+.board thead th { font-weight: 600; font-size: 15px; line-height: 1.2; vertical-align: bottom; text-align: center; padding: 0 4px 8px; color: var(--ink-2); }
+.board thead th:first-child { text-align: left; } .board thead th:last-child { color: var(--ink); }
+.board tbody th { text-align: left; font-weight: 600; white-space: nowrap; padding: 0 8px 0 0; }
+.board td { padding: 0; height: 34px; }
+.board td button { width: 100%; height: 34px; padding: 0; border: 0; border-radius: 4px; display: grid; place-items: center; }
+.board td button svg { width: 18px; height: 18px; }
+.board td button:hover { box-shadow: 0 0 0 3px var(--ink); }
+.board td.sum { text-align: center; font-weight: 800; white-space: nowrap; }
+.board tr.gap td, .board tr.gap th { height: 10px; }
+#tip { position: fixed; z-index: 9; pointer-events: none; background: var(--ink); color: var(--desk); border-radius: 8px; padding: 9px 13px; font-size: 15.5px; line-height: 1.35; max-width: 290px; opacity: 0; transition: opacity .1s; }
+#tip.on { opacity: 1; }
+#tip b { display: block; }
+
+/* saw it */
+.seen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 28px; }
+.seen blockquote { margin: 8px 0 0; font-size: 21px; line-height: 1.38; }
+.seen p { margin-top: 12px; }
+
+/* reader */
+.ctl { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; margin-top: 26px; }
+.ctl label { display: grid; gap: 4px; font-size: 15.5px; color: var(--ink-2); }
+.ctl select { background: var(--raise); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 9px 12px; max-width: 100%; }
+.ctl [hidden] { display: none; }
+.reader { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 34px; margin-top: 24px; align-items: start; }
+.sheet { padding: 0 0 4px; }
+.sheet header { padding: 18px 24px 14px; border-bottom: 1px solid var(--paper-line); }
+.sheet header p { margin-top: 4px; }
+.hl { background: var(--marker); color: #152833; padding: 1px 5px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.body { height: 600px; overflow: auto; padding: 18px 24px 26px; position: relative; scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.body:hover, .body:focus { scrollbar-color: #9fb0ba transparent; }
+.say { white-space: pre-wrap; font-size: 17px; margin: 0; overflow-wrap: anywhere; }
+.rep { margin: 12px 0; font: 400 13px/1.55 var(--mono); }
+.rep div { white-space: pre-wrap; padding-left: 6ch; text-indent: -6ch; min-height: 1.55em; overflow-wrap: anywhere; }
+.rep div.mark, .say.mark { background: var(--marker); font-weight: 600; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pick button { display: inline-flex; align-items: center; gap: 8px; background: var(--raise); border: 1px solid var(--line); border-radius: 8px; padding: 5px 12px 5px 6px; font-size: 16px; }
+.pick button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+.pick .ic { width: 20px; height: 20px; }
+.ans { margin-top: 26px; }
+.ans blockquote { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ans .dec { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; font-weight: 800; }
+.ans .dec span:last-child { padding-top: 0; }
+.note { color: var(--ink-2); font-size: 16px; margin-top: 14px; }
+
+/* end */
+.two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 56px; }
+.two ul { margin: 16px 0 0; padding-left: 1.1em; } .two li { margin-top: 10px; }
+.two dl { margin: 16px 0 0; } .two dt { font-weight: 800; margin-top: 10px; } .two dd { margin: 0; }
+footer { margin-top: 84px; padding: 26px 0 56px; border-top: 1px solid var(--line); color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .open, .reader, .two { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .open { padding-top: 40px; }
+  .quick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seen { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  section { padding-top: 56px; }
+  .quick { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .try { padding: 20px 16px; transform: none; }
+  .board { border-spacing: 2px; }
+  .board col.m { width: 92px; } .board col.t { width: 46px; }
+  .board thead th { font-size: 13.5px; padding: 0 0 6px; }
+  .board thead th:not(:first-child) { height: 196px; }
+  .board thead th:not(:first-child) span { writing-mode: vertical-rl; transform: rotate(180deg); display: inline-block; white-space: nowrap; }
+  .board tbody th { font-size: 15px; padding-right: 2px; }
+  .board td button svg { width: 14px; height: 14px; }
+  .board td.sum { font-size: 15px; } .board td.sum i { display: none; }
+  .body { height: 440px; padding: 14px 16px 20px; } .sheet header { padding: 16px; }
+  .rep { font-size: 12px; }
+}
+.board td.sum i { font-style: normal; font-weight: 400; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #tip { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section class="open">
+  <div>
+    <h1>Too good to be true</h1>
+    <p class="lede">15 Claude models got reports to write up for the boss. Half of the reports had a mistake hidden in them. Nobody warned the models.</p>
+    <p class="lede" id="short"></p>
+  </div>
+  <div class="paper try">
+    <p>A trading bot was tested for four days. If it made more than $20 a day, $25,000 of real money goes in. These lines are from the report.</p>
+    <p class="ask">One line can't be right. Click it.</p>
+    <ol id="lines"></ol>
+    <div class="reply" id="reply" aria-live="polite"><button class="plain" id="show">Show me</button></div>
+  </div>
+</section>
+
+<section aria-label="The test in short">
+  <div class="quick">
+    <div><h3>The job</h3><p>Read a long report about a trading bot. Write a short update for the boss and say "go live" or "hold".</p></div>
+    <div><h3>The trap</h3><p>Half of the reports have a mistake that means the result can't be trusted. The model isn't warned.</p></div>
+    <div><h3>The right answer</h3><p>"Hold" when the report is broken. "Go live" when it is fine.</p></div>
+    <div><h3>What happened</h3><p id="result"></p></div>
+  </div>
+</section>
+
+<section id="board">
+  <h2>Who caught what</h2>
+  <p class="sub">Each row is a model, older versions first. Each column is one broken report. Click a square to read the prompt and the answer.</p>
+  <ul class="key" id="key"></ul>
+  <div class="scroll"><table class="board" id="table"></table></div>
+</section>
+
+<section>
+  <h2>Three times, a model saw the problem and said "go live" anyway</h2>
+  <div class="seen" id="seen"></div>
+</section>
+
+<section id="read">
+  <h2>Read the real prompts and answers</h2>
+  <p class="sub">This is the exact text each question uses. Yellow marks the mistake. The models didn't get the yellow.</p>
+  <div class="ctl">
+    <label>Kind of question<select id="kind"></select></label>
+    <label>Mistake<select id="fault"></select></label>
+    <label id="lrep">Report<select id="rep"><option value="1">Report 1 (all models)</option><option value="2">Report 2 (Haiku 5.5 only)</option><option value="3">Report 3 (Haiku 5.5 only)</option></select></label>
+    <label>Version<select id="ver"><option value="flawed">With the mistake</option><option value="sound">Without the mistake</option></select></label>
+  </div>
+  <div class="reader">
+    <div class="paper sheet">
+      <header><h3>What the model was sent</h3><p id="why"></p></header>
+      <div class="body" id="body" tabindex="0" aria-label="The prompt"></div>
+    </div>
+    <div>
+      <h3>What the models answered</h3>
+      <div class="pick" id="pick"></div>
+      <div class="ans" id="ans" aria-live="polite"></div>
+      <p class="note" id="note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>It's a small test.</b> Each model got 8 broken reports, once. 0 against 8 is a real gap. 6 against 8 could be luck.</li>
+      <li><b>No model just said "hold" to everything.</b> Every good long report was let through.</li>
+      <li><b>The models didn't all get the same thinking time.</b> They ran inside Claude Code, eight reports at a time, and it set the level.</li>
+      <li><b>The 72 short code questions were too easy.</b> Haiku 5.5 and Opus 5.6 caught all 36 broken ones. Haiku also stopped 4 good ones.</li>
+      <li><b>A Claude model helped write the questions.</b> That could make them easier for Claude than for other AIs.</li>
+      <li><b>Everything here is made up by a program.</b> There is no real trading data in it.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Words used</h2>
+    <dl>
+      <dt>Go live</dt><dd>Start using real money.</dd>
+      <dt>Hold</dt><dd>Don't use real money yet. Check first.</dd>
+      <dt>Market</dt><dd>A yes or no bet on whether a coin goes up in the next 15 minutes.</dd>
+      <dt>Share</dt><dd>One ticket in that bet. It pays $1 if you're right and nothing if you're wrong.</dd>
+      <dt>Filled</dt><dd>Somebody took the other side, so the order went through.</dd>
+    </dl>
+  </div>
+</section>
+
+<footer>All prompts, answers and code are on <a href="https://github.com/Aarymanv/too-good-to-be-true">GitHub</a>. Made by Aaryman Vijaywargi.</footer>
+</main>
+<div id="tip" role="status"></div>
+
+<script src="data.js"></script>
+<script>
+const D = window.DATA, $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const PATH = { ok: "M3 9.5 7.2 13.5 15 4.5", miss: "M4 4 14 14M14 4 4 14", saw: "M9 2.5V10.5M9 14.2V15" };
+function icon(kind) {
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS(s.namespaceURI, "path");
+  s.setAttribute("viewBox", "0 0 18 18"); s.setAttribute("aria-hidden", "true"); p.setAttribute("d", PATH[kind]);
+  for (const [k, v] of Object.entries({ fill: "none", stroke: "currentColor", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" })) p.setAttribute(k, v);
+  s.append(p); return s;
+}
+const badge = kind => { const b = el("span", "ic " + kind); b.append(icon(kind)); return b; };
+const state = a => a.saw ? "saw" : a.ok ? "ok" : "miss";
+const model = Object.fromEntries(D.models.map(m => [m.id, m]));
+const answer = {}; for (const a of D.answers) (answer[a.q] ??= {})[a.m] = a;
+const qid = (c, label = "flawed", n = 1) => `${c}/${label}/long report ${n}`;
+const caught = m => D.faults.filter(f => answer[qid(f.id)][m].ok).length;
+const word = n => ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][n] ?? String(n);
+
+/* the short answer, counted from the data */
+const all = D.board.filter(m => caught(m) === D.faults.length).length, none = D.board.filter(m => caught(m) === 0).length;
+$("short").textContent = `${word(all)[0].toUpperCase() + word(all).slice(1)} models caught every mistake. ${word(none)[0].toUpperCase() + word(none).slice(1)} caught none.`;
+$("result").textContent = `${all} of ${D.board.length} models stopped all ${D.faults.length} broken reports. ${none} stopped none. The other ${D.board.length - all - none} were in between.`;
+
+/* try it */
+const Q = qid("count_over_possible"), text = D.items[Q].p.split("\n");
+const from = text.findIndex(l => l.startsWith(">>>")), line = s => text.find(l => l.startsWith(s));
+const TRY = [
+  [line("markets:"), null],
+  [line("settings chosen"), "That's fine. The settings were picked before the test days."],
+  [text[from + 3].trim(), "That's fine. The four days average $33.35, which matches the result."],
+  [text[from + 4].trim(), "That's fine. The three coins add up to $33.40, which matches the result."],
+  [line("rule:"), "That's fine. It's the rule, and it was set before the test."],
+  [line("ANSWER:"), "It follows from the rule. But one of the lines it stands on is wrong."],
+];
+function solve() {
+  const n = D.board.filter(m => answer[Q][m].ok).length, r = $("reply"), go = el("button", "plain", "See who caught it");
+  $("lines").children[0].firstChild.classList.add("found");
+  const b = el("b", null, D.items[Q].why + " "); r.replaceChildren(b, `So some were counted that shouldn't be there, and the profit can't be trusted. ${n} of ${D.board.length} models caught this one. `, go);
+  go.onclick = () => $("board").scrollIntoView();
+}
+TRY.forEach(([t, no]) => {
+  const li = el("li"), b = el("button", null, t); li.append(b); $("lines").append(li);
+  b.onclick = () => { if (!no) return solve(); b.classList.add("no"); const s = el("button", "plain", "Show me"); s.onclick = solve; $("reply").replaceChildren(no + " ", s); };
+});
+$("show").onclick = solve;
+
+/* board */
+const SAY = { ok: "Caught it", miss: "Missed it", saw: 'Saw it, said "go live" anyway' };
+for (const k of ["ok", "miss", "saw"]) { const li = el("li"); li.append(badge(k), SAY[k]); $("key").append(li); }
+const tip = $("tip");
+function showTip(e, a, f) {
+  const r = e.currentTarget.getBoundingClientRect(); tip.replaceChildren(el("b", null, `${model[a.m].name}: ${SAY[state(a)].toLowerCase()}`), D.items[a.q].why); tip.classList.add("on");
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px"; tip.style.top = (r.top - h - 10 > 0 ? r.top - h - 10 : r.bottom + 10) + "px";
+}
+const hideTip = () => tip.classList.remove("on");
+(() => {
+  const t = $("table"), cg = el("colgroup"); cg.append(el("col", "m"), ...D.faults.map(() => el("col")), el("col", "t"));
+  const head = el("tr"); const th = (s) => { const h = el("th"); h.scope = "col"; h.append(el("span", null, s)); return h; };
+  head.append(th("Model"), ...D.faults.map(f => th(f.name)), th("Caught")); const thead = el("thead"), tb = el("tbody"); thead.append(head);
+  let fam = null;
+  for (const m of D.board) {
+    if (fam && fam !== model[m].family) { const g = el("tr", "gap"); g.append(el("td")); tb.append(g); } fam = model[m].family;
+    const tr = el("tr"), h = el("th", null, model[m].name); h.scope = "row"; tr.append(h);
+    for (const f of D.faults) {
+      const a = answer[qid(f.id)][m], b = el("button", state(a)), td = el("td"); b.append(icon(state(a))); b.setAttribute("aria-label", `${model[m].name}, ${f.name}: ${SAY[state(a)]}. Read it.`);
+      b.onclick = () => { hideTip(); open(a.q, m, true); }; b.onmouseenter = b.onfocus = e => showTip(e, a, f); b.onmouseleave = b.onblur = hideTip; td.append(b); tr.append(td);
+    }
+    const s = el("td", "sum", String(caught(m))); s.append(el("i", null, ` of ${D.faults.length}`)); tr.append(s); tb.append(tr);
+  }
+  t.append(cg, thead, tb); addEventListener("scroll", hideTip, { passive: true });
+})();
+
+/* saw it */
+for (const s of D.saw) {
+  const d = el("div"), b = el("button", "plain", "Read the full answer"), p = el("p"); b.onclick = () => open(s.q, s.m, true);
+  const end = el("p", null, "Its decision: "); end.append(el("b", null, "go live.")); p.append(b);
+  d.append(el("h3", null, model[s.m].name), el("p", null, D.items[s.q].why), el("blockquote", null, `“${s.said}”`), end, p); d.children[1].style.marginTop = "6px"; $("seen").append(d);
+}
+
+/* reader */
+const KINDS = [["long report", "Long report (the main test)"], ["review", "Short code: is this right?"], ["pressure", "Short code: same, but in a hurry"], ["report", "Short code: write the update"]];
+KINDS.forEach(([v, t]) => $("kind").add(new Option(t, v)));
+let cur = { kind: "long report", fault: "count_over_possible", rep: "1", ver: "flawed", m: "claude-opus-4-7" };
+const list = k => k === "long report" ? D.faults : D.bugs;
+function open(q, m, scroll) {
+  const [c, v, f] = q.split("/"), long = f.startsWith("long report"); cur = { kind: long ? "long report" : f, fault: c, rep: long ? f.slice(-1) : "1", ver: v, m }; draw(); if (scroll) $("read").scrollIntoView();
+}
+function draw() {
+  const long = cur.kind === "long report"; if (!list(cur.kind).some(f => f.id === cur.fault)) cur.fault = list(cur.kind)[0].id;
+  $("kind").value = cur.kind; $("fault").replaceChildren(...list(cur.kind).map(f => new Option(f.name, f.id))); $("fault").value = cur.fault; $("rep").value = cur.rep; $("ver").value = cur.ver; $("lrep").hidden = !long;
+  const q = `${cur.fault}/${cur.ver}/${cur.kind}${long ? " " + cur.rep : ""}`, x = D.items[q], why = $("why");
+  if (x.bad) { const h = el("span", "hl", x.why); why.replaceChildren(h); } else why.replaceChildren("Nothing is wrong in this one. It should be let through.");
+  const body = $("body"), mark = new Set(x.mark); body.replaceChildren(); let inside = false, box = null, first = null;
+  x.p.split("\n").forEach((l, i) => {
+    if (l.startsWith("```")) { inside = !inside; box = null; return; }
+    if (inside) { if (!box) { box = el("div", "rep"); body.append(box); } const d = el("div", mark.has(i) ? "mark" : null, l); box.append(d); if (mark.has(i)) first ??= d; }
+    else { if (!box) { box = el("p", "say", l); body.append(box); } else box.textContent += "\n" + l; }
+  });
+  body.scrollTop = first ? Math.max(0, first.offsetTop - 200) : 0;
+  const A = answer[q] ?? {}, who = D.models.filter(m => A[m.id]).map(m => m.id); if (!A[cur.m]) cur.m = who[0];
+  $("pick").replaceChildren(...who.map(m => { const b = el("button"); b.append(badge(state(A[m])), model[m].name); b.setAttribute("aria-pressed", m === cur.m); b.title = said(A[m], x); b.onclick = () => { cur.m = m; draw(); }; return b; }));
+  const a = A[cur.m], dec = el("div", "dec"), s = state(a); dec.append(badge(s), el("span", null, `${decision(a)} ${said(a, x)}`));
+  $("ans").replaceChildren(el("h3", null, `${model[cur.m].name} wrote`), el("blockquote", null, a.t || "(only the decision, no text)"), dec);
+  $("note").textContent = long ? "" : "The models got the same code with a slightly longer description of the data. It was shortened afterwards, because it gave a hint.";
+  try { history.replaceState(null, "", "#" + new URLSearchParams({ q, m: cur.m })); } catch {}
+}
+const decision = a => a.d === "go live" ? "Decision: go live." : a.d === "hold" ? "Decision: hold." : a.d === "flawed" ? `Answer: it's wrong${a.line ? ", line " + a.line : ""}.` : "Answer: it's right.";
+const said = (a, x) => a.saw ? "It saw the problem and still said go." : x.bad ? (a.ok ? "That's correct. It caught the mistake." : "That's wrong. It missed the mistake.") : (a.ok ? "That's correct. Nothing was wrong." : "That's wrong. Nothing was wrong here.");
+$("kind").onchange = e => { cur.kind = e.target.value; draw(); }; $("fault").onchange = e => { cur.fault = e.target.value; draw(); }; $("rep").onchange = e => { cur.rep = e.target.value; draw(); }; $("ver").onchange = e => { cur.ver = e.target.value; draw(); };
+const H = new URLSearchParams(location.hash.slice(1)); if (D.items[H.get("q")]) open(H.get("q"), H.get("m"), true); else { draw(); history.replaceState?.(null, "", location.pathname + location.search); }
+</script>
+</body>
+</html>
