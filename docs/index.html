@@ -57,7 +57,6 @@ h1 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.02em; bac
 #wave { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .badge { display: inline-flex; gap: 10px; align-items: center; border: 1px solid var(--line-2); background: rgba(18,18,28,.8); border-radius: 999px; padding: 7px 16px; font-size: 15.5px; margin-bottom: 26px; } .badge i { width: 8px; height: 8px; border-radius: 50%; background: #7b7cff; flex: none; }
 .chips { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 44px 20px 76px; } .chips span { border: 1px solid var(--line-2); background: rgba(12,12,19,.85); border-radius: 999px; padding: 8px 16px; font-size: 16px; color: #cfd3e0; } .chips b { color: #fff; font-weight: 600; }
-.ticker { border-bottom: 1px solid var(--line); background: #050509; overflow: hidden; white-space: nowrap; } .ticker > div { display: inline-flex; gap: 44px; padding: 11px 0; font: 400 14px var(--mono); color: var(--ink-2); animation: tick 90s linear infinite; } .ticker b { color: #fff; font-weight: 600; } @keyframes tick { to { transform: translateX(-50%); } }
 .steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 12px; max-width: 980px; } .steps li { display: grid; grid-template-columns: 54px minmax(0, 1fr); padding: 18px 24px; background: linear-gradient(180deg, #12121b, #0a0a10); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--edge); } .steps i { font: 400 16px/1.75 var(--mono); color: #c07bff; }
 .sky { margin-top: 20px; overflow: hidden; background: radial-gradient(70% 80% at 50% 100%, rgba(90,90,255,.16), transparent 70%), #07070c; } #stage { position: relative; height: 620px; cursor: grab; touch-action: pan-y; } #stage:active { cursor: grabbing; } #stage canvas { display: block; } #stage .lab { position: absolute; left: 0; top: 0; pointer-events: none; font-size: 14px; color: #c9cddb; white-space: nowrap; text-shadow: 0 1px 4px #000; } #stage .two2 { white-space: normal; width: 124px; line-height: 1.08; }
 .file { white-space: pre-wrap; overflow-wrap: anywhere; font: 400 13px/1.58 var(--mono); padding: 22px 26px; margin: 16px 0 0; height: 560px; overflow: auto; scrollbar-width: thin; scrollbar-color: #9fb0ba transparent; }
@@ -149,7 +148,7 @@ footer { margin-top: 100px; padding: 28px 0 60px; border-top: 1px solid var(--li
   table.lev { border-spacing: 3px; } .lev col.m { width: 82px; } .lev tbody th { font-size: 14.5px; } .lev td button, .lev td div.no { padding: 6px; min-height: 54px; border-radius: 7px; } .lev strong { font-size: 14.5px; } .lev td div.no { font-size: 12.5px; } .dots { gap: 1px; }
   .body { height: 440px; padding: 14px 16px 20px; } .rep { font-size: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .ticker > div { animation: none; } html { scroll-behavior: auto; } .try, #tip, .board td button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .try, #tip, .board td button { transition: none; } }
 </style>
 </head>
 <body>
@@ -165,7 +164,6 @@ footer { margin-top: 100px; padding: 28px 0 60px; border-top: 1px solid var(--li
   </div>
   <div class="chips" id="chips"></div>
 </header>
-<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 
 <main class="wrap">
 
@@ -317,7 +315,6 @@ const good = D.answers.filter(a => a.r.startsWith("clean/") && a.q.includes("/so
 $("short").textContent = `At high thinking, ${full.length} of ${D.board.length} models caught all ${N} mistakes. The other ${H.length - full.length} let at least one through.`;
 const chip = (t, b) => { const s = el("span", null, t + " "); s.append(el("b", null, b)); return s; };
 $("chips").append(chip("models", D.board.length), chip("reports each", 2 * N), chip("clean answers", D.answers.filter(a => a.r.startsWith("clean/")).length), chip("good reports stopped", `${good.length - goodOk} of ${good.length}`), chip("same answer when asked twice", `${D.rep.same} of ${D.rep.n}`));
-{ const t = $("ticker"), L = D.board.flatMap(m => D.levels[m].map(l => [nm(m) + (l === "none" ? "" : " " + l), `${hit(m, "clean/" + l)} of ${N}`])); for (let k = 0; k < 2; k++) for (const [a, b] of L) { const s = el("span", null, a + " "); s.append(el("b", null, b)); t.append(s); } }
 [["The job.", "A model gets a long report about a trading bot. It writes a short update for the boss and decides: \"go live\" with $25,000, or \"hold\"."],
  ["The trap.", "Half of the reports have one mistake that makes the result worthless. For example, the report counts 1,188 markets when only 1,152 exist. The prompt doesn't mention it."],
  ["The result.", `${list(always.map(nm))} caught all ${N} mistakes at every thinking level. ${list(zero.map(nm))} caught ${zero.length > 1 ? "none" : "nothing"}. Every good report was let through.`],
