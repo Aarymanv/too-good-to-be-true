@@ -1,0 +1,2 @@
+inspect-ai   # to run the eval
+numpy        # only to rebuild items.jsonl and to run test_cases.py
